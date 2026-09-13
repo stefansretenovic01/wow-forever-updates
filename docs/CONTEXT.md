@@ -160,6 +160,25 @@ dependency avoided for one interaction.
 fixed green (`--color-available`) and orange (`--color-maxed`) that behave the
 same on every class.
 
+**Tree backgrounds are the vanilla art, and were reversed into.** The design
+brief had ruled tree art out as decoration that costs contrast. It was asked
+for anyway — the panels read austere without it — so the 27 Classic
+talent-frame paintings now sit behind the grids, sourced from Wowhead's CDN
+(`wow.zamimg.com/images/wow/talents/backgrounds/classic/<tabId>.jpg`, 300×331,
+25–45KB each) and committed under `assets/spec-backgrounds/`. They are
+Blizzard art; no licence was checked, which is the same footing as the class
+and spec icons already in the repo.
+
+The tab-id → spec mapping is not documented anywhere reachable — Wowhead's
+calculator is client-rendered and the page ships no id table — so it was
+recovered from the DBC ids and **verified by looking at all 27 images**. 25 are
+unmistakable (a library for Arcane, a volcano for Fire, an ice cave for Frost,
+Stormwind for Protection). The pair worth a second opinion is Shaman
+**Elemental (261)** — a violet storm — against **Enhancement (263)** — lightning
+over a canyon; both are lightning imagery and a swap would not be obvious. If
+one looks wrong in game, the fix is to swap two filenames in
+`assets/spec-backgrounds/` and re-run `npm run assets`.
+
 **Two colours deviate from canonical, for contrast.** `#EF4444` scored 4.16:1
 and Shaman's `#0070DD` scored 3.25:1 against the card background. They are
 `#F87171` and `#2E9BF0`. Re-measure before changing any colour — against

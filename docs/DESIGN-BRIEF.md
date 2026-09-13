@@ -100,7 +100,16 @@ Loaded from Google Fonts with `preconnect` and `display=swap` in `index.html`.
 ### Space & shape
 
 Scale: 4 / 8 / 12 / 16 / 24 / 32. Radius: `--radius-tile` 6px,
-`--radius-card` 10px. Talent tile `--cell` 48px with `--gap` 14px.
+`--radius-card` 10px. Talent tile `--cell` 53px with `--gap` 15px.
+
+The tree card was scaled up ~10% from its first pass (`--cell` 48px, `--gap`
+14px): the tile art and the rank badge both read small once real spec
+backgrounds went in behind them. Only two numbers, set on the calculator root,
+drive the grid; the panel chrome that had to follow them by hand is the header
+icon (`size-[1.9rem]`), its title and point count (`text-[0.95rem]`), the reset
+control (`size-[1.1rem]`), the body padding (`p-[1.1rem]`), the rank badge
+(`text-[0.75rem]`, `min-w-[1.76rem]`) and the initials fallback
+(`text-[0.77rem]`). Anything else in the app kept its size.
 
 Elevation is borders, not shadows. The exceptions are the tooltip
 (`shadow-2xl shadow-black/60`) and the coffee button (`shadow-lg
@@ -231,6 +240,54 @@ Fully opaque panels were tried first and rejected: they left the image visible
 only in the page gutters, which read as a disconnected border rather than a
 background.
 
+### Tree background art
+
+Each tree carries the vanilla talent-frame painting for its specialisation —
+the library for Arcane, the volcano for Fire, Duskwood for Affliction. The
+files are the 300×331 versions Wowhead serves for Classic, one per spec, in
+`assets/spec-backgrounds/`.
+
+They are keyed by the **same slug as the tree's spec icon**, so `TalentTree`
+derives the background from `tree.icon` and no talent data changed to add
+them. A spec with no file just renders the plain card. Unlike `TalentIcon`
+there is no extension probing: these are decorative, and probing would mean
+mounting a broken `<img>` per tree to discover it.
+
+Two layers inside the card body, below the header:
+
+```css
+/* Layer 1 — the painting, scaled to cover the grid. */
+opacity: var(--tree-art-opacity);           /* 0.58 */
+filter: blur(var(--tree-art-blur))          /* 3px  */
+        saturate(var(--tree-art-saturate)); /* 0.85 */
+
+/* Layer 2 — the scrim, heaviest at the top and bottom edges where the art
+   would otherwise fight the panel border. */
+background: linear-gradient(to bottom,
+  color-mix(in oklab, var(--color-background) var(--tree-art-tint-edge), transparent),   /* 46% */
+  color-mix(in oklab, var(--color-background) var(--tree-art-tint-mid), transparent) 40%,/* 28% */
+  color-mix(in oklab, var(--color-background) var(--tree-art-tint-edge), transparent));
+```
+
+The art sits behind the **grid only**. The header is the one piece of text in
+the panel and `bg-surface/80` is not opaque enough to carry it over a painting,
+so the art starts below it. The layers belong to a wrapper around the
+horizontal scroller rather than to the scroller itself, so a narrow viewport
+slides the grid across a fixed painting instead of dragging it along.
+
+Contrast was re-measured for all 27 backgrounds, compositing each one's
+brightest pixel (after a downscale standing in for the 3px blur) over
+`bg-card/92` on the brightest page backdrop, then the scrim's lightest stop.
+The only text over the art is inside a rank badge, which carries its own
+`bg-background/95`. Worst case of the 27 (Elemental Shaman): badge secondary
+text **6.62:1**, badge body text **16.22:1**, badge against the surface behind
+it **4.10:1**. Every background clears AA.
+
+What breaks first here is *state*, not text. Past roughly `--tree-art-opacity`
+0.45–0.6 the art starts to carry as much contrast as the `opacity-45 grayscale`
+that marks an unavailable tile, and the dim stops reading as dim — that, not
+legibility, is the ceiling on these numbers.
+
 Icons and images are copied out of `assets/` by `npm run assets`
 (`scripts/sync-assets.mjs`), which normalises filenames to the slugs the data
 uses and **sets the extension from the file's magic number, not its name** —
@@ -238,6 +295,7 @@ the background arrived as an AVIF called `background.jpg`, which would have been
 served with the wrong `Content-Type`. `TalentIcon` additionally probes
 `.jpg` / `.png` / `.webp` at runtime, so swapping an icon's format needs no data
 edit. Per-talent art does not exist yet; those icons render as initials.
+Tree backgrounds land in `public/backgrounds/` under the same `spec-` prefix.
 
 ## 7. Snippets
 
@@ -276,7 +334,7 @@ Checklist before shipping:
 - [x] Contrast verified at rendered sizes (two colours changed as a result)
 - [x] Keyboard path through every interactive element, visible focus ring
 - [x] `prefers-reduced-motion` honoured in CSS and in Motion
-- [x] 44×44px minimum touch targets (tiles 48px, buttons `min-h-11`)
+- [x] 44×44px minimum touch targets (tiles 53px, buttons `min-h-11`)
 - [x] No CLS from fonts (`display=swap`, no hero media)
 - [ ] Tested at 360px wide — needs a real browser pass
 - [ ] Icon files present, fallback path exercised
@@ -291,6 +349,8 @@ Checklist before shipping:
   the usual asset naming. If the supplied files use a different convention,
   only the `icon` fields change — `iconUrl()` in `lib/utils.ts` is the single
   place the path is built.
-- **Tree background art.** Wowhead tints each tree column with faded key art.
-  Skipped here as decoration that costs contrast, but it is the one place the
-  design could warm up if it currently reads too austere.
+- **Tree background art.** Was skipped as decoration that costs contrast; now
+  in, because austere was the complaint. See §6 for the treatment and the
+  measured figures. The costs are real but paid: one 25–45KB image per tree,
+  and a ceiling on how far the art can come up before dimmed tiles stop
+  reading as dimmed.

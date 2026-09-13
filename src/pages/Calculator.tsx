@@ -27,8 +27,8 @@ function ClassCalculator({ classId }: { classId: string }) {
       style={
         {
           '--color-class': cls.color,
-          '--cell': '48px',
-          '--gap': '14px',
+          '--cell': '53px',
+          '--gap': '15px',
         } as React.CSSProperties
       }
       className="mx-auto max-w-[1600px] space-y-4 px-4 py-5 sm:px-6"

@@ -97,7 +97,7 @@ export function TalentTile({ cls, build, tree, talent, onSpend, onRefund }: Prop
           blocked && 'cursor-not-allowed',
         )}
       >
-        <span className="block size-full overflow-hidden rounded-[3px]">
+        <span className="block size-full overflow-hidden rounded-[4px]">
           <TalentIcon icon={talent.icon} name={talent.name} />
         </span>
 
@@ -105,8 +105,8 @@ export function TalentTile({ cls, build, tree, talent, onSpend, onRefund }: Prop
         <span
           aria-hidden="true"
           className={cn(
-            'absolute -right-1.5 -bottom-1.5 min-w-[1.6rem] rounded border px-1',
-            'bg-background/95 text-center font-mono text-[0.68rem] leading-[1.15rem] font-bold tabular-nums',
+            'absolute -right-1.5 -bottom-1.5 min-w-[1.76rem] rounded border px-1',
+            'bg-background/95 text-center font-mono text-[0.75rem] leading-[1.27rem] font-bold tabular-nums',
             maxed
               ? 'border-maxed text-maxed'
               : rank > 0

@@ -40,7 +40,7 @@ export function TalentIcon({ icon, name, className }: Props) {
       <span
         aria-hidden="true"
         className={cn(
-          'grid h-full w-full place-items-center bg-muted font-mono text-[0.7rem] font-bold tracking-tight text-muted-foreground',
+          'grid h-full w-full place-items-center bg-muted font-mono text-[0.77rem] font-bold tracking-tight text-muted-foreground',
           className,
         )}
       >

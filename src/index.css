@@ -28,6 +28,28 @@
   --bg-saturate: 0.88;
   --bg-tint-top: 42%;
   --bg-tint-bottom: 54%;
+
+  /* Per-spec tree art, behind each talent grid — the vanilla talent-frame
+     backgrounds, one per specialisation. Same idea as above, five numbers.
+
+     --tree-art-opacity    0 = off, 1 = the untouched painting.
+     --tree-art-blur       Softens the 300px-wide source so it reads as a wash
+                           rather than as a small picture stretched.
+     --tree-art-saturate   These are vivid; the grid is the subject.
+     --tree-art-tint-edge  Page-background colour laid over the art at the top
+     --tree-art-tint-mid   and bottom edges, and across the middle.
+
+     Turn it off entirely: set --tree-art-opacity to 0.
+
+     Readability limit: nothing textual sits on this art — the tree header is a
+     separate bar above it, and rank badges carry their own `bg-background/95`.
+     What breaks first is *state*, not text: past roughly opacity 0.45 a dimmed
+     (unavailable) tile stops reading as dimmer than an available one. */
+  --tree-art-opacity: 0.58;
+  --tree-art-blur: 3px;
+  --tree-art-saturate: 0.85;
+  --tree-art-tint-edge: 46%;
+  --tree-art-tint-mid: 28%;
 }
 
 /* ---------------------------------------------------------------------------
