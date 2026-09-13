@@ -16,5 +16,8 @@ export function cn(...inputs: ClassValue[]) {
 export const ICON_EXTENSIONS = ['jpg', 'png', 'webp'] as const
 
 export function iconUrl(name: string, extension: string): string {
-  return `/icons/${name}.${extension}`
+  // Built as a runtime string, so it misses the rewriting Vite does to
+  // `/`-absolute URLs it can see at build time. BASE_URL (trailing slash
+  // included) keeps it correct under the GitHub Pages repo subpath.
+  return `${import.meta.env.BASE_URL}icons/${name}.${extension}`
 }
