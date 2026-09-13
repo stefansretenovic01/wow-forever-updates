@@ -15,6 +15,8 @@ import { basename, extname, join } from 'node:path'
  *                                         -> public/icons/spec-beast-mastery-hunter.jpg
  *   assets/spec-backgrounds/arcane_mage.jpg
  *                                         -> public/backgrounds/spec-arcane-mage.jpg
+ *   assets/talent-icons/spell_fire_flamebolt.jpg
+ *                                         -> public/icons/spell-fire-flamebolt.jpg
  *   assets/images/background.jpg (AVIF)   -> public/images/background.avif
  *
  * Extensions come from the file's actual contents, not its name — the site
@@ -30,6 +32,9 @@ const root = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '
 const SOURCES = [
   { dir: join(root, 'assets', 'class-icons'), out: join(root, 'public', 'icons'), prefix: 'class-' },
   { dir: join(root, 'assets', 'spec-icons'), out: join(root, 'public', 'icons'), prefix: 'spec-' },
+  // Per-talent art. No prefix: the data refers to the icon by its own name,
+  // slugified — `spell_fire_flamebolt.jpg` is `icon: 'spell-fire-flamebolt'`.
+  { dir: join(root, 'assets', 'talent-icons'), out: join(root, 'public', 'icons'), prefix: '' },
   // Tree background art, keyed by the same `spec-<spec>-<class>` slug as the
   // spec icons — `TalentTree` derives the background from `tree.icon`, so a
   // background needs no data edit, only a file named like its icon.

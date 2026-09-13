@@ -13,8 +13,9 @@ import { CLASSIC_RULES, type WowClass } from '@/data/types'
  * length, a proc cap, a full-resist refund), only the magnitude goes in a
  * placeholder and the fixed part is written out.
  *
- * The class and spec icons are real; per-talent art hasn't been collected yet,
- * so every talent carries an empty `icon` and renders as initials.
+ * Talent icons are the real ones wherever a name matched a known spell, and
+ * hand-picked otherwise: 54 of 54. The other 0 keep an empty `icon`
+ * and render as initials; they are listed in docs/questions/talent-icons.md.
  */
 export const mage: WowClass = {
   id: 'mage',
@@ -31,7 +32,7 @@ export const mage: WowClass = {
         {
           id: 'wand-specialization',
           name: 'Wand Specialization',
-          icon: '',
+          icon: 'inv-wand-01',
           maxRank: 2,
           pos: { row: 1, col: 1 },
           // CONFIRMED in game 2026-09-13: 13/25. Was extrapolated as 13/26.
@@ -41,7 +42,7 @@ export const mage: WowClass = {
         {
           id: 'arcane-focus',
           name: 'Arcane Focus',
-          icon: '',
+          icon: 'spell-holy-devotion',
           maxRank: 5,
           pos: { row: 1, col: 2 },
           description: 'Increases your chance to hit with your Arcane spells by {0}%.',
@@ -50,7 +51,7 @@ export const mage: WowClass = {
         {
           id: 'improved-channeling',
           name: 'Improved Channeling',
-          icon: '',
+          icon: 'spell-nature-purge',
           maxRank: 5,
           pos: { row: 1, col: 3 },
           // CONFIRMED in game 2026-09-13: 20/100 and 14/70 — both scale linearly.
@@ -61,7 +62,7 @@ export const mage: WowClass = {
         {
           id: 'arcane-subtlety',
           name: 'Arcane Subtlety',
-          icon: '',
+          icon: 'spell-holy-dispelmagic',
           maxRank: 2,
           pos: { row: 2, col: 1 },
           description:
@@ -71,7 +72,7 @@ export const mage: WowClass = {
         {
           id: 'magic-absorption',
           name: 'Magic Absorption',
-          icon: '',
+          icon: 'spell-nature-astralrecalgroup',
           maxRank: 2,
           pos: { row: 2, col: 2 },
           // The 1/sec throttle caps the proc; it is not a per-rank value.
@@ -82,7 +83,7 @@ export const mage: WowClass = {
         {
           id: 'arcane-concentration',
           name: 'Arcane Concentration',
-          icon: '',
+          icon: 'spell-shadow-manaburn',
           maxRank: 5,
           pos: { row: 2, col: 3 },
           // Clearcasting is all-or-nothing, so the 100% does not scale.
@@ -93,7 +94,7 @@ export const mage: WowClass = {
         {
           id: 'arcane-resilience',
           name: 'Arcane Resilience',
-          icon: '',
+          icon: 'spell-arcane-arcaneresilience',
           maxRank: 2,
           pos: { row: 2, col: 4 },
           description: 'Increases your Armor by an amount equal to {0}% of your Intellect.',
@@ -102,7 +103,7 @@ export const mage: WowClass = {
         {
           id: 'arcane-geometry',
           name: 'Arcane Geometry',
-          icon: '',
+          icon: 'spell-arcane-arcane04',
           maxRank: 2,
           pos: { row: 3, col: 1 },
           description: 'Increases the range of your Arcane spells by {0} yards.',
@@ -111,7 +112,7 @@ export const mage: WowClass = {
         {
           id: 'arcane-impact',
           name: 'Arcane Impact',
-          icon: '',
+          icon: 'spell-arcane-arcanepotency',
           maxRank: 3,
           pos: { row: 3, col: 2 },
           description: 'Increases the critical strike chance of your Arcane spells by {0}%.',
@@ -120,7 +121,7 @@ export const mage: WowClass = {
         {
           id: 'arcane-blast',
           name: 'Arcane Blast',
-          icon: '',
+          icon: 'spell-arcane-blast',
           maxRank: 1,
           pos: { row: 3, col: 4 },
           description:
@@ -129,7 +130,7 @@ export const mage: WowClass = {
         {
           id: 'arcane-shielding',
           name: 'Arcane Shielding',
-          icon: '',
+          icon: 'spell-shadow-detectlesserinvisibility',
           maxRank: 2,
           pos: { row: 4, col: 1 },
           // CONFIRMED in game 2026-09-13: 17/35 and 25/50 — both numbers scale,
@@ -141,7 +142,7 @@ export const mage: WowClass = {
         {
           id: 'improved-counterspell',
           name: 'Improved Counterspell',
-          icon: '',
+          icon: 'spell-frost-iceshock',
           maxRank: 2,
           pos: { row: 4, col: 2 },
           description: 'Your Counterspell also Silences the target for {0} sec.',
@@ -150,7 +151,7 @@ export const mage: WowClass = {
         {
           id: 'arcane-meditation',
           name: 'Arcane Meditation',
-          icon: '',
+          icon: 'spell-shadow-siphonmana',
           maxRank: 3,
           pos: { row: 4, col: 3 },
           requires: { row: 2, col: 3 },
@@ -162,7 +163,7 @@ export const mage: WowClass = {
         {
           id: 'missile-barrage',
           name: 'Missile Barrage',
-          icon: '',
+          icon: 'ability-mage-missilebarrage',
           maxRank: 1,
           pos: { row: 4, col: 4 },
           description:
@@ -171,7 +172,7 @@ export const mage: WowClass = {
         {
           id: 'presence-of-mind',
           name: 'Presence of Mind',
-          icon: '',
+          icon: 'spell-nature-enchantarmor',
           maxRank: 1,
           pos: { row: 5, col: 2 },
           description:
@@ -180,7 +181,7 @@ export const mage: WowClass = {
         {
           id: 'arcane-mind',
           name: 'Arcane Mind',
-          icon: '',
+          icon: 'spell-shadow-charm',
           maxRank: 5,
           pos: { row: 5, col: 3 },
           // CONFIRMED in game 2026-09-13: the crit-damage bonus does reach +100%
@@ -192,7 +193,7 @@ export const mage: WowClass = {
         {
           id: 'arcane-instability',
           name: 'Arcane Instability',
-          icon: '',
+          icon: 'spell-shadow-teleport',
           maxRank: 3,
           pos: { row: 6, col: 3 },
           description:
@@ -202,7 +203,7 @@ export const mage: WowClass = {
         {
           id: 'arcane-power',
           name: 'Arcane Power',
-          icon: '',
+          icon: 'spell-nature-lightning',
           maxRank: 1,
           pos: { row: 7, col: 2 },
           requires: { row: 5, col: 2 },
@@ -219,7 +220,7 @@ export const mage: WowClass = {
         {
           id: 'wake-of-fire',
           name: 'Wake of Fire',
-          icon: '',
+          icon: 'spell-fire-playingwithfire',
           maxRank: 2,
           pos: { row: 1, col: 1 },
           // CONFIRMED in game 2026-09-13: both the cooldown reduction and the crit
@@ -231,7 +232,7 @@ export const mage: WowClass = {
         {
           id: 'incineration',
           name: 'Incineration',
-          icon: '',
+          icon: 'spell-fire-flameshock',
           maxRank: 3,
           pos: { row: 1, col: 2 },
           description:
@@ -241,7 +242,7 @@ export const mage: WowClass = {
         {
           id: 'improved-fireball',
           name: 'Improved Fireball',
-          icon: '',
+          icon: 'spell-fire-flamebolt',
           maxRank: 5,
           pos: { row: 1, col: 3 },
           description:
@@ -251,7 +252,7 @@ export const mage: WowClass = {
         {
           id: 'ignite',
           name: 'Ignite',
-          icon: '',
+          icon: 'spell-fire-incinerate',
           maxRank: 5,
           pos: { row: 2, col: 1 },
           description:
@@ -261,7 +262,7 @@ export const mage: WowClass = {
         {
           id: 'flame-throwing',
           name: 'Flame Throwing',
-          icon: '',
+          icon: 'spell-fire-flare',
           maxRank: 2,
           pos: { row: 2, col: 2 },
           description: 'Increases the range of your Fire spells by {0} yards.',
@@ -270,7 +271,7 @@ export const mage: WowClass = {
         {
           id: 'impact',
           name: 'Impact',
-          icon: '',
+          icon: 'spell-fire-meteorstorm',
           maxRank: 3,
           pos: { row: 2, col: 3 },
           // The stun length is the effect's duration; only the proc chance scales.
@@ -280,7 +281,7 @@ export const mage: WowClass = {
         {
           id: 'burning-soul',
           name: 'Burning Soul',
-          icon: '',
+          icon: 'spell-fire-fire',
           maxRank: 3,
           pos: { row: 3, col: 1 },
           // DERIVED 2026-09-13: the 23-base three-rank step is 23/46/70 — rank 2
@@ -293,7 +294,7 @@ export const mage: WowClass = {
         {
           id: 'improved-flamestrike',
           name: 'Improved Flamestrike',
-          icon: '',
+          icon: 'spell-fire-selfdestruct',
           maxRank: 3,
           pos: { row: 3, col: 2 },
           description: 'Increases the critical strike chance of your Flamestrike spell by {0}%.',
@@ -302,7 +303,7 @@ export const mage: WowClass = {
         {
           id: 'pyroblast',
           name: 'Pyroblast',
-          icon: '',
+          icon: 'spell-fire-fireball02',
           maxRank: 1,
           pos: { row: 3, col: 3 },
           description:
@@ -311,7 +312,7 @@ export const mage: WowClass = {
         {
           id: 'improved-scorch',
           name: 'Improved Scorch',
-          icon: '',
+          icon: 'spell-fire-soulburn',
           maxRank: 3,
           pos: { row: 4, col: 1 },
           // CONFIRMED in game 2026-09-13: 33/66/100. Rank 2 reads 66, not 67, and
@@ -324,7 +325,7 @@ export const mage: WowClass = {
         {
           id: 'improved-fire-ward',
           name: 'Improved Fire Ward',
-          icon: '',
+          icon: 'spell-fire-firearmor',
           maxRank: 2,
           pos: { row: 4, col: 2 },
           description:
@@ -334,7 +335,7 @@ export const mage: WowClass = {
         {
           id: 'hot-streak',
           name: 'Hot Streak',
-          icon: '',
+          icon: 'ability-mage-hotstreak',
           maxRank: 1,
           pos: { row: 4, col: 3 },
           requires: { row: 3, col: 3 },
@@ -344,7 +345,7 @@ export const mage: WowClass = {
         {
           id: 'master-of-elements',
           name: 'Master of Elements',
-          icon: '',
+          icon: 'spell-fire-masterofelements',
           maxRank: 3,
           pos: { row: 4, col: 4 },
           description:
@@ -354,7 +355,7 @@ export const mage: WowClass = {
         {
           id: 'critical-mass',
           name: 'Critical Mass',
-          icon: '',
+          icon: 'spell-nature-wispheal',
           maxRank: 3,
           pos: { row: 5, col: 2 },
           description: 'Increases the critical strike chance of your Fire spells by {0}%.',
@@ -363,7 +364,7 @@ export const mage: WowClass = {
         {
           id: 'blast-wave',
           name: 'Blast Wave',
-          icon: '',
+          icon: 'spell-holy-excorcism-02',
           maxRank: 1,
           pos: { row: 5, col: 3 },
           description:
@@ -372,7 +373,7 @@ export const mage: WowClass = {
         {
           id: 'fire-power',
           name: 'Fire Power',
-          icon: '',
+          icon: 'spell-fire-immolation',
           maxRank: 5,
           pos: { row: 6, col: 3 },
           description: 'Increases the damage done by your Fire spells by {0}%.',
@@ -381,7 +382,7 @@ export const mage: WowClass = {
         {
           id: 'combustion',
           name: 'Combustion',
-          icon: '',
+          icon: 'spell-fire-sealoffire',
           maxRank: 1,
           pos: { row: 7, col: 2 },
           requires: { row: 5, col: 2 },
@@ -398,7 +399,7 @@ export const mage: WowClass = {
         {
           id: 'frost-warding',
           name: 'Frost Warding',
-          icon: '',
+          icon: 'spell-frost-frostward',
           maxRank: 2,
           pos: { row: 1, col: 1 },
           description:
@@ -408,7 +409,7 @@ export const mage: WowClass = {
         {
           id: 'improved-frostbolt',
           name: 'Improved Frostbolt',
-          icon: '',
+          icon: 'spell-frost-frostbolt02',
           maxRank: 5,
           pos: { row: 1, col: 2 },
           description: 'Reduces the casting time of your Frostbolt spell by {0} sec.',
@@ -417,7 +418,7 @@ export const mage: WowClass = {
         {
           id: 'elemental-precision',
           name: 'Elemental Precision',
-          icon: '',
+          icon: 'spell-ice-magicdamage',
           maxRank: 5,
           pos: { row: 1, col: 3 },
           description: 'Increases your chance to hit with Frost and Fire spells by {0}%.',
@@ -426,7 +427,7 @@ export const mage: WowClass = {
         {
           id: 'ice-shards',
           name: 'Ice Shards',
-          icon: '',
+          icon: 'spell-frost-iceshard',
           maxRank: 5,
           pos: { row: 2, col: 1 },
           description: 'Increases the critical strike damage bonus of your Frost spells by {0}%.',
@@ -435,7 +436,7 @@ export const mage: WowClass = {
         {
           id: 'permafrost',
           name: 'Permafrost',
-          icon: '',
+          icon: 'spell-frost-wisp',
           maxRank: 3,
           pos: { row: 2, col: 2 },
           // CONFIRMED in game 2026-09-13: 11/22/33 and 3/6/9.
@@ -446,7 +447,7 @@ export const mage: WowClass = {
         {
           id: 'improved-frost-nova',
           name: 'Improved Frost Nova',
-          icon: '',
+          icon: 'spell-frost-freezingbreath',
           maxRank: 2,
           pos: { row: 2, col: 3 },
           description: 'Reduces the cooldown of your Frost Nova spell by {0} sec.',
@@ -455,7 +456,7 @@ export const mage: WowClass = {
         {
           id: 'frostbite',
           name: 'Frostbite',
-          icon: '',
+          icon: 'spell-frost-frostarmor',
           maxRank: 3,
           pos: { row: 2, col: 4 },
           // The 5 sec freeze is the effect's duration; only the chance scales.
@@ -465,7 +466,7 @@ export const mage: WowClass = {
         {
           id: 'piercing-ice',
           name: 'Piercing Ice',
-          icon: '',
+          icon: 'spell-frost-frostbolt',
           maxRank: 3,
           pos: { row: 3, col: 1 },
           description: 'Increases the damage done by your Frost spells by {0}%.',
@@ -474,7 +475,7 @@ export const mage: WowClass = {
         {
           id: 'frost-channeling',
           name: 'Frost Channeling',
-          icon: '',
+          icon: 'spell-frost-stun',
           maxRank: 3,
           pos: { row: 3, col: 2 },
           // CONFIRMED in game 2026-09-13: the threat reduction really is double
@@ -486,7 +487,7 @@ export const mage: WowClass = {
         {
           id: 'ice-lance',
           name: 'Ice Lance',
-          icon: '',
+          icon: 'spell-frost-frostblast',
           maxRank: 1,
           pos: { row: 3, col: 3 },
           description:
@@ -495,7 +496,7 @@ export const mage: WowClass = {
         {
           id: 'improved-blizzard',
           name: 'Improved Blizzard',
-          icon: '',
+          icon: 'spell-frost-icestorm',
           maxRank: 3,
           pos: { row: 3, col: 4 },
           // The 1.5 sec is how long the Chill lasts, so only the slow scales.
@@ -506,7 +507,7 @@ export const mage: WowClass = {
         {
           id: 'arctic-reach',
           name: 'Arctic Reach',
-          icon: '',
+          icon: 'spell-shadow-darkritual',
           maxRank: 2,
           pos: { row: 4, col: 1 },
           description:
@@ -516,7 +517,7 @@ export const mage: WowClass = {
         {
           id: 'ice-block',
           name: 'Ice Block',
-          icon: '',
+          icon: 'spell-frost-frost',
           maxRank: 1,
           pos: { row: 4, col: 2 },
           description:
@@ -525,7 +526,7 @@ export const mage: WowClass = {
         {
           id: 'shatter',
           name: 'Shatter',
-          icon: '',
+          icon: 'spell-frost-frostshock',
           maxRank: 3,
           pos: { row: 4, col: 4 },
           // CONFIRMED in game 2026-09-13: the 17-base three-rank talents step
@@ -537,7 +538,7 @@ export const mage: WowClass = {
         {
           id: 'improved-cone-of-cold',
           name: 'Improved Cone of Cold',
-          icon: '',
+          icon: 'spell-frost-glacier',
           maxRank: 3,
           pos: { row: 5, col: 1 },
           // DERIVED 2026-09-13 from Warrior's Improved Rend, confirmed in game as
@@ -548,7 +549,7 @@ export const mage: WowClass = {
         {
           id: 'cold-snap',
           name: 'Cold Snap',
-          icon: '',
+          icon: 'spell-frost-wizardmark',
           maxRank: 1,
           pos: { row: 5, col: 2 },
           description:
@@ -557,7 +558,7 @@ export const mage: WowClass = {
         {
           id: 'fingers-of-frost',
           name: 'Fingers of Frost',
-          icon: '',
+          icon: 'ability-mage-wintersgrasp',
           maxRank: 2,
           pos: { row: 5, col: 3 },
           requires: { row: 3, col: 3 },
@@ -570,7 +571,7 @@ export const mage: WowClass = {
         {
           id: 'winters-chill',
           name: "Winter's Chill",
-          icon: '',
+          icon: 'spell-frost-chillingblast',
           maxRank: 5,
           pos: { row: 6, col: 3 },
           // The rank-0 tooltip reads "Stacks up to 1 times", so the stack cap
@@ -583,7 +584,7 @@ export const mage: WowClass = {
         {
           id: 'ice-barrier',
           name: 'Ice Barrier',
-          icon: '',
+          icon: 'spell-ice-lament',
           maxRank: 1,
           pos: { row: 7, col: 2 },
           requires: { row: 5, col: 2 },

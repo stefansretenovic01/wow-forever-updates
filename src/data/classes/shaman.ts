@@ -12,8 +12,9 @@ import { CLASSIC_RULES, type WowClass } from '@/data/types'
  * Restoration row 1 col 2 — Improved Healing Wave — was never on screen in the
  * recording and was filled in from a screenshot afterwards.
  *
- * The class and spec icons are real; per-talent art hasn't been collected yet,
- * so every talent carries an empty `icon` and renders as initials.
+ * Talent icons are the real ones wherever a name matched a known spell, and
+ * hand-picked otherwise: 50 of 50. The other 0 keep an empty `icon`
+ * and render as initials; they are listed in docs/questions/talent-icons.md.
  */
 export const shaman: WowClass = {
   id: 'shaman',
@@ -30,7 +31,7 @@ export const shaman: WowClass = {
         {
           id: 'convection',
           name: 'Convection',
-          icon: '',
+          icon: 'spell-nature-wispsplode',
           maxRank: 5,
           pos: { row: 1, col: 2 },
           description:
@@ -40,7 +41,7 @@ export const shaman: WowClass = {
         {
           id: 'concussion',
           name: 'Concussion',
-          icon: '',
+          icon: 'spell-fire-fireball',
           maxRank: 5,
           pos: { row: 1, col: 3 },
           description:
@@ -50,7 +51,7 @@ export const shaman: WowClass = {
         {
           id: 'elemental-warding',
           name: 'Elemental Warding',
-          icon: '',
+          icon: 'spell-nature-spiritarmor',
           maxRank: 3,
           pos: { row: 2, col: 1 },
           description: 'Reduces damage taken from Fire, Frost, and Nature effects by {0}%.',
@@ -59,7 +60,7 @@ export const shaman: WowClass = {
         {
           id: 'reverberation',
           name: 'Reverberation',
-          icon: '',
+          icon: 'spell-frost-frostward',
           maxRank: 5,
           pos: { row: 2, col: 2 },
           description: 'Reduces the cooldown of your Shock spells by {0} sec.',
@@ -68,7 +69,7 @@ export const shaman: WowClass = {
         {
           id: 'call-of-flame',
           name: 'Call of Flame',
-          icon: '',
+          icon: 'spell-fire-immolation',
           maxRank: 3,
           pos: { row: 2, col: 3 },
           description:
@@ -78,7 +79,7 @@ export const shaman: WowClass = {
         {
           id: 'elemental-devastation',
           name: 'Elemental Devastation',
-          icon: '',
+          icon: 'classic-spell-fire-elementaldevastation',
           maxRank: 3,
           pos: { row: 2, col: 4 },
           description:
@@ -88,7 +89,7 @@ export const shaman: WowClass = {
         {
           id: 'elemental-focus',
           name: 'Elemental Focus',
-          icon: '',
+          icon: 'spell-shadow-manaburn',
           maxRank: 1,
           pos: { row: 3, col: 2 },
           description:
@@ -97,7 +98,7 @@ export const shaman: WowClass = {
         {
           id: 'elemental-fury',
           name: 'Elemental Fury',
-          icon: '',
+          icon: 'spell-fire-volcano',
           maxRank: 5,
           pos: { row: 3, col: 3 },
           description:
@@ -107,7 +108,7 @@ export const shaman: WowClass = {
         {
           id: 'improved-fire-nova',
           name: 'Improved Fire Nova',
-          icon: '',
+          icon: 'spell-fire-sealoffire',
           maxRank: 2,
           pos: { row: 4, col: 1 },
           description:
@@ -117,7 +118,7 @@ export const shaman: WowClass = {
         {
           id: 'eye-of-the-storm',
           name: 'Eye of the Storm',
-          icon: '',
+          icon: 'spell-nature-eyeofthestorm',
           maxRank: 3,
           pos: { row: 4, col: 2 },
           // DERIVED 2026-09-13: the 23-base three-rank step is 23/46/70 — rank 2
@@ -129,7 +130,7 @@ export const shaman: WowClass = {
         {
           id: 'call-of-thunder',
           name: 'Call of Thunder',
-          icon: '',
+          icon: 'spell-nature-callstorm',
           maxRank: 1,
           pos: { row: 4, col: 3 },
           requires: { row: 3, col: 3 },
@@ -139,7 +140,7 @@ export const shaman: WowClass = {
         {
           id: 'elemental-reach',
           name: 'Elemental Reach',
-          icon: '',
+          icon: 'spell-nature-stormreach',
           maxRank: 2,
           pos: { row: 5, col: 1 },
           // CONFIRMED in game 2026-09-13: both ranges double, so +16 yards on
@@ -151,7 +152,7 @@ export const shaman: WowClass = {
         {
           id: 'lightning-overload',
           name: 'Lightning Overload',
-          icon: '',
+          icon: 'spell-nature-lightningoverload',
           maxRank: 3,
           pos: { row: 5, col: 2 },
           description:
@@ -161,7 +162,7 @@ export const shaman: WowClass = {
         {
           id: 'earthbound',
           name: 'Earthbound',
-          icon: '',
+          icon: 'spell-nature-earthbind',
           maxRank: 1,
           pos: { row: 5, col: 4 },
           description: 'Your Earthbind Totem immobilizes nearby targets for 5 sec when cast.',
@@ -169,7 +170,7 @@ export const shaman: WowClass = {
         {
           id: 'elemental-alacrity',
           name: 'Elemental Alacrity',
-          icon: '',
+          icon: 'spell-shaman-elementaloath',
           maxRank: 3,
           pos: { row: 6, col: 3 },
           requires: { row: 4, col: 3 },
@@ -182,7 +183,7 @@ export const shaman: WowClass = {
         {
           id: 'lava-burst',
           name: 'Lava Burst',
-          icon: '',
+          icon: 'spell-shaman-lavaburst',
           maxRank: 1,
           pos: { row: 7, col: 2 },
           requires: { row: 5, col: 2 },
@@ -199,7 +200,7 @@ export const shaman: WowClass = {
         {
           id: 'earths-grasp',
           name: "Earth's Grasp",
-          icon: '',
+          icon: 'spell-nature-stoneclawtotem',
           maxRank: 2,
           pos: { row: 1, col: 1 },
           description:
@@ -209,7 +210,7 @@ export const shaman: WowClass = {
         {
           id: 'thundering-strikes',
           name: 'Thundering Strikes',
-          icon: '',
+          icon: 'ability-thunderbolt',
           maxRank: 5,
           pos: { row: 1, col: 2 },
           description:
@@ -219,7 +220,7 @@ export const shaman: WowClass = {
         {
           id: 'ancestral-knowledge',
           name: 'Ancestral Knowledge',
-          icon: '',
+          icon: 'spell-shadow-grimward',
           maxRank: 5,
           pos: { row: 1, col: 3 },
           description: 'Increases your Intellect by {0}%.',
@@ -228,7 +229,7 @@ export const shaman: WowClass = {
         {
           id: 'guardian-totems',
           name: 'Guardian Totems',
-          icon: '',
+          icon: 'spell-nature-stoneskintotem',
           maxRank: 2,
           pos: { row: 2, col: 1 },
           description:
@@ -238,7 +239,7 @@ export const shaman: WowClass = {
         {
           id: 'mental-dexterity',
           name: 'Mental Dexterity',
-          icon: '',
+          icon: 'spell-nature-bloodlust',
           maxRank: 3,
           pos: { row: 2, col: 2 },
           // DERIVED 2026-09-13 from Mage's Improved Scorch, confirmed in game as
@@ -250,7 +251,7 @@ export const shaman: WowClass = {
         {
           id: 'improved-ghost-wolf',
           name: 'Improved Ghost Wolf',
-          icon: '',
+          icon: 'spell-nature-spiritwolf',
           maxRank: 2,
           pos: { row: 2, col: 3 },
           description:
@@ -260,7 +261,7 @@ export const shaman: WowClass = {
         {
           id: 'improved-lightning-shield',
           name: 'Improved Lightning Shield',
-          icon: '',
+          icon: 'spell-nature-lightningshield',
           maxRank: 3,
           pos: { row: 2, col: 4 },
           description: 'Increases the damage done by your Lightning Shield orbs by {0}%.',
@@ -269,7 +270,7 @@ export const shaman: WowClass = {
         {
           id: 'elemental-weapons',
           name: 'Elemental Weapons',
-          icon: '',
+          icon: 'spell-fire-flametounge',
           maxRank: 3,
           pos: { row: 3, col: 1 },
           // CONFIRMED in game 2026-09-13: the Windfury figure tops out at 40%, so
@@ -281,7 +282,7 @@ export const shaman: WowClass = {
         {
           id: 'shamanistic-focus',
           name: 'Shamanistic Focus',
-          icon: '',
+          icon: 'spell-nature-elementalabsorption',
           maxRank: 1,
           pos: { row: 3, col: 3 },
           description: 'Reduces the mana cost of your Shock and Lightning Shield spells by 45%.',
@@ -289,7 +290,7 @@ export const shaman: WowClass = {
         {
           id: 'anticipation',
           name: 'Anticipation',
-          icon: '',
+          icon: 'spell-nature-mirrorimage',
           maxRank: 3,
           pos: { row: 3, col: 4 },
           description: 'Increases your chance to dodge by an additional {0}%.',
@@ -298,7 +299,7 @@ export const shaman: WowClass = {
         {
           id: 'toughness',
           name: 'Toughness',
-          icon: '',
+          icon: 'spell-holy-devotion',
           maxRank: 5,
           pos: { row: 4, col: 1 },
           description: 'Increases your Stamina by {0}%.',
@@ -307,7 +308,7 @@ export const shaman: WowClass = {
         {
           id: 'flurry',
           name: 'Flurry',
-          icon: '',
+          icon: 'ability-ghoulfrenzy',
           maxRank: 5,
           pos: { row: 4, col: 2 },
           requires: { row: 2, col: 2 },
@@ -318,7 +319,7 @@ export const shaman: WowClass = {
         {
           id: 'stormstrike',
           name: 'Stormstrike',
-          icon: '',
+          icon: 'spell-holy-sealofmight',
           maxRank: 1,
           pos: { row: 4, col: 3 },
           description:
@@ -327,7 +328,7 @@ export const shaman: WowClass = {
         {
           id: 'spirit-weapons',
           name: 'Spirit Weapons',
-          icon: '',
+          icon: 'ability-parry',
           maxRank: 1,
           pos: { row: 5, col: 1 },
           description:
@@ -336,7 +337,7 @@ export const shaman: WowClass = {
         {
           id: 'mental-quickness',
           name: 'Mental Quickness',
-          icon: '',
+          icon: 'spell-nature-mentalquickness',
           maxRank: 2,
           pos: { row: 5, col: 2 },
           description: 'Increases your spell damage and healing by up to {0}% of your Intellect.',
@@ -345,7 +346,7 @@ export const shaman: WowClass = {
         {
           id: 'improved-stormstrike',
           name: 'Improved Stormstrike',
-          icon: '',
+          icon: 'spell-shaman-improvedstormstrike',
           maxRank: 2,
           pos: { row: 5, col: 3 },
           requires: { row: 4, col: 3 },
@@ -359,7 +360,7 @@ export const shaman: WowClass = {
         {
           id: 'maelstrom-weapon',
           name: 'Maelstrom Weapon',
-          icon: '',
+          icon: 'spell-shaman-maelstromweapon',
           maxRank: 5,
           pos: { row: 6, col: 3 },
           description:
@@ -369,7 +370,7 @@ export const shaman: WowClass = {
         {
           id: 'rage-of-the-farseer',
           name: 'Rage of the Farseer',
-          icon: '',
+          icon: 'spell-shaman-spectraltransformation',
           maxRank: 1,
           pos: { row: 7, col: 2 },
           requires: { row: 5, col: 2 },
@@ -386,7 +387,7 @@ export const shaman: WowClass = {
         {
           id: 'improved-healing-wave',
           name: 'Improved Healing Wave',
-          icon: '',
+          icon: 'spell-nature-magicimmunity',
           maxRank: 5,
           pos: { row: 1, col: 2 },
           description: 'Reduces the casting time of your Healing Wave spell by {0} sec.',
@@ -395,7 +396,7 @@ export const shaman: WowClass = {
         {
           id: 'tidal-mastery',
           name: 'Tidal Mastery',
-          icon: '',
+          icon: 'spell-nature-tranquility',
           maxRank: 5,
           pos: { row: 1, col: 3 },
           description: 'Increases the critical effect chance of your healing spells by {0}%.',
@@ -404,7 +405,7 @@ export const shaman: WowClass = {
         {
           id: 'mindfulness',
           name: 'Mindfulness',
-          icon: '',
+          icon: 'spell-nature-focusedmind',
           maxRank: 3,
           pos: { row: 2, col: 1 },
           // CONFIRMED in game 2026-09-13: 17/33/50, via Priest's Meditation, which
@@ -415,7 +416,7 @@ export const shaman: WowClass = {
         {
           id: 'natural-grace',
           name: 'Natural Grace',
-          icon: '',
+          icon: 'spell-nature-natureguardian',
           maxRank: 3,
           pos: { row: 2, col: 2 },
           description: 'Reduces the threat generated by your spells by {0}%.',
@@ -424,7 +425,7 @@ export const shaman: WowClass = {
         {
           id: 'tidal-focus',
           name: 'Tidal Focus',
-          icon: '',
+          icon: 'spell-frost-manarecharge',
           maxRank: 5,
           pos: { row: 2, col: 3 },
           description:
@@ -434,7 +435,7 @@ export const shaman: WowClass = {
         {
           id: 'improved-reincarnation',
           name: 'Improved Reincarnation',
-          icon: '',
+          icon: 'spell-nature-reincarnation',
           maxRank: 2,
           pos: { row: 2, col: 4 },
           description:
@@ -444,7 +445,7 @@ export const shaman: WowClass = {
         {
           id: 'ancestral-healing',
           name: 'Ancestral Healing',
-          icon: '',
+          icon: 'spell-nature-undyingstrength',
           maxRank: 3,
           pos: { row: 3, col: 1 },
           description:
@@ -454,7 +455,7 @@ export const shaman: WowClass = {
         {
           id: 'healing-focus',
           name: 'Healing Focus',
-          icon: '',
+          icon: 'spell-nature-healingwavelesser',
           maxRank: 3,
           pos: { row: 3, col: 2 },
           // CONFIRMED in game 2026-09-13: rank 2 is 46. The top is 70, derived from
@@ -466,7 +467,7 @@ export const shaman: WowClass = {
         {
           id: 'water-shield',
           name: 'Water Shield',
-          icon: '',
+          icon: 'ability-shaman-watershield',
           maxRank: 1,
           pos: { row: 3, col: 3 },
           description:
@@ -475,7 +476,7 @@ export const shaman: WowClass = {
         {
           id: 'totemic-focus',
           name: 'Totemic Focus',
-          icon: '',
+          icon: 'spell-nature-moonglow',
           maxRank: 5,
           pos: { row: 4, col: 1 },
           description:
@@ -485,7 +486,7 @@ export const shaman: WowClass = {
         {
           id: 'restorative-totems',
           name: 'Restorative Totems',
-          icon: '',
+          icon: 'spell-nature-manaregentotem',
           maxRank: 5,
           pos: { row: 4, col: 2 },
           description:
@@ -495,7 +496,7 @@ export const shaman: WowClass = {
         {
           id: 'mana-tide-totem',
           name: 'Mana Tide Totem',
-          icon: '',
+          icon: 'spell-frost-summonwaterelemental',
           maxRank: 1,
           pos: { row: 4, col: 3 },
           description:
@@ -504,7 +505,7 @@ export const shaman: WowClass = {
         {
           id: 'healing-way',
           name: 'Healing Way',
-          icon: '',
+          icon: 'classic-spell-nature-healingway',
           maxRank: 3,
           pos: { row: 5, col: 2 },
           description: 'Increases the amount healed by your Healing Wave spell by {0}%.',
@@ -513,7 +514,7 @@ export const shaman: WowClass = {
         {
           id: 'natures-swiftness',
           name: "Nature's Swiftness",
-          icon: '',
+          icon: 'spell-nature-ravenform',
           maxRank: 1,
           pos: { row: 5, col: 3 },
           description:
@@ -522,7 +523,7 @@ export const shaman: WowClass = {
         {
           id: 'purification',
           name: 'Purification',
-          icon: '',
+          icon: 'spell-frost-wizardmark',
           maxRank: 5,
           pos: { row: 6, col: 3 },
           description: 'Increases the effectiveness of your healing spells by {0}%.',
@@ -531,7 +532,7 @@ export const shaman: WowClass = {
         {
           id: 'riptide',
           name: 'Riptide',
-          icon: '',
+          icon: 'spell-nature-riptide',
           maxRank: 1,
           pos: { row: 7, col: 2 },
           requires: { row: 5, col: 2 },

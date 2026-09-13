@@ -9,6 +9,7 @@ be edited by hand.
 | `class-icons/` | `public/icons/` | `class-<classId>` — `druid.jpg` becomes `class-druid.jpg` |
 | `spec-icons/` | `public/icons/` | `spec-<spec>-<class>` — `beast_mastery_hunter.jpg` becomes `spec-beast-mastery-hunter.jpg` |
 | `spec-backgrounds/` | `public/backgrounds/` | `spec-<spec>-<class>` — same slug as the spec icon |
+| `talent-icons/` | `public/icons/` | unprefixed, slugified — `spell_fire_flamebolt.jpg` becomes `spell-fire-flamebolt.jpg` |
 | `images/` | `public/images/` | unchanged, e.g. `background.jpg` |
 | `talent-videos/` | not copied | source recordings the talent data is transcribed from |
 
@@ -20,8 +21,13 @@ The file extension is taken from the file's actual contents, not its name —
 browsers get the right `Content-Type`.
 
 Icons may be `.jpg`, `.png` or `.webp`; `TalentIcon` tries each in turn and
-falls back to the talent's initials when no file exists. Per-talent art hasn't
-been collected yet, which is why most tiles show initials.
+falls back to the talent's initials when no file exists.
+
+`talent-icons/` holds per-talent art, named exactly as the game names it. 245
+of 315 talents have one; the rest still show initials and are listed in
+`docs/questions/talent-icons.md`. The data refers to the slugified name, so
+`spell_fire_flamebolt.jpg` is `icon: 'spell-fire-flamebolt'` — drop the file in
+under its original name and let `npm run assets` do the renaming.
 
 `spec-backgrounds/` is the vanilla talent-frame painting behind each tree. It
 shares the spec icon's slug on purpose — the tree data points at one name, and

@@ -9,8 +9,9 @@ import { CLASSIC_RULES, type WowClass } from '@/data/types'
  * scaling changed as a result carry a `CONFIRMED` or `DERIVED` comment saying
  * what they used to be.
  *
- * The class and spec icons are real; per-talent art hasn't been collected yet,
- * so every talent carries an empty `icon` and renders as initials.
+ * Talent icons are the real ones wherever a name matched a known spell, and
+ * hand-picked otherwise: 53 of 53. The other 0 keep an empty `icon`
+ * and render as initials; they are listed in docs/questions/talent-icons.md.
  */
 export const priest: WowClass = {
   id: 'priest',
@@ -27,7 +28,7 @@ export const priest: WowClass = {
         {
           id: 'power-in-light',
           name: 'Power In Light',
-          icon: '',
+          icon: 'spell-holy-divineillumination',
           maxRank: 5,
           pos: { row: 1, col: 1 },
           description:
@@ -37,7 +38,7 @@ export const priest: WowClass = {
         {
           id: 'wand-specialization',
           name: 'Wand Specialization',
-          icon: '',
+          icon: 'inv-wand-01',
           maxRank: 2,
           pos: { row: 1, col: 2 },
           // CONFIRMED in game 2026-09-13: 13/25. Was extrapolated as 13/26.
@@ -47,7 +48,7 @@ export const priest: WowClass = {
         {
           id: 'twin-disciplines',
           name: 'Twin Disciplines',
-          icon: '',
+          icon: 'ability-priest-innerlightandshadow',
           maxRank: 5,
           pos: { row: 1, col: 3 },
           description: 'Increases the damage and healing of your instant cast spells by {0}%.',
@@ -56,7 +57,7 @@ export const priest: WowClass = {
         {
           id: 'silent-resolve',
           name: 'Silent Resolve',
-          icon: '',
+          icon: 'spell-nature-manaregentotem',
           maxRank: 3,
           pos: { row: 2, col: 1 },
           description:
@@ -66,7 +67,7 @@ export const priest: WowClass = {
         {
           id: 'holy-precision',
           name: 'Holy Precision',
-          icon: '',
+          icon: 'spell-holy-borrowedtime',
           maxRank: 3,
           pos: { row: 2, col: 2 },
           // CONFIRMED in game 2026-09-13: 6% per rank, so 18% at 3/3, verified on
@@ -77,7 +78,7 @@ export const priest: WowClass = {
         {
           id: 'improved-power-word-shield',
           name: 'Improved Power Word: Shield',
-          icon: '',
+          icon: 'spell-holy-powerwordshield',
           maxRank: 3,
           pos: { row: 2, col: 3 },
           description: 'Increases the damage absorbed by your Power Word: Shield by {0}%.',
@@ -86,7 +87,7 @@ export const priest: WowClass = {
         {
           id: 'martyrdom',
           name: 'Martyrdom',
-          icon: '',
+          icon: 'spell-nature-tranquility',
           maxRank: 2,
           pos: { row: 2, col: 4 },
           // CONFIRMED in game 2026-09-13: the proc chance does reach 100% at 2/2.
@@ -97,7 +98,7 @@ export const priest: WowClass = {
         {
           id: 'mental-agility',
           name: 'Mental Agility',
-          icon: '',
+          icon: 'ability-hibernation',
           maxRank: 3,
           pos: { row: 3, col: 1 },
           description:
@@ -107,7 +108,7 @@ export const priest: WowClass = {
         {
           id: 'inner-focus',
           name: 'Inner Focus',
-          icon: '',
+          icon: 'spell-frost-windwalkon',
           maxRank: 1,
           pos: { row: 3, col: 2 },
           description:
@@ -116,7 +117,7 @@ export const priest: WowClass = {
         {
           id: 'meditation',
           name: 'Meditation',
-          icon: '',
+          icon: 'spell-nature-sleep',
           maxRank: 3,
           pos: { row: 3, col: 4 },
           // CONFIRMED in game 2026-09-13: 17/33/50. Was extrapolated as 17/34/51.
@@ -126,7 +127,7 @@ export const priest: WowClass = {
         {
           id: 'improved-inner-fire',
           name: 'Improved Inner Fire',
-          icon: '',
+          icon: 'spell-holy-innerfire',
           maxRank: 3,
           pos: { row: 4, col: 1 },
           description:
@@ -136,7 +137,7 @@ export const priest: WowClass = {
         {
           id: 'mental-strength',
           name: 'Mental Strength',
-          icon: '',
+          icon: 'spell-nature-enchantarmor',
           maxRank: 5,
           pos: { row: 4, col: 2 },
           description: 'Increases your total Intellect by {0}%.',
@@ -145,7 +146,7 @@ export const priest: WowClass = {
         {
           id: 'soul-warding',
           name: 'Soul Warding',
-          icon: '',
+          icon: 'ability-priest-soulwarding',
           maxRank: 1,
           pos: { row: 4, col: 3 },
           requires: { row: 2, col: 3 },
@@ -155,7 +156,7 @@ export const priest: WowClass = {
         {
           id: 'improved-mana-burn',
           name: 'Improved Mana Burn',
-          icon: '',
+          icon: 'spell-shadow-manaburn',
           maxRank: 2,
           pos: { row: 4, col: 4 },
           description: 'Reduces the casting time of your Mana Burn spell by {0} sec.',
@@ -164,7 +165,7 @@ export const priest: WowClass = {
         {
           id: 'penance',
           name: 'Penance',
-          icon: '',
+          icon: 'spell-holy-penance',
           maxRank: 1,
           pos: { row: 5, col: 2 },
           description:
@@ -173,7 +174,7 @@ export const priest: WowClass = {
         {
           id: 'renewed-hope',
           name: 'Renewed Hope',
-          icon: '',
+          icon: 'spell-holy-holyprotection',
           maxRank: 5,
           pos: { row: 5, col: 3 },
           description:
@@ -183,7 +184,7 @@ export const priest: WowClass = {
         {
           id: 'divine-aegis',
           name: 'Divine Aegis',
-          icon: '',
+          icon: 'spell-holy-devineaegis',
           maxRank: 3,
           pos: { row: 6, col: 3 },
           description:
@@ -193,7 +194,7 @@ export const priest: WowClass = {
         {
           id: 'power-infusion',
           name: 'Power Infusion',
-          icon: '',
+          icon: 'spell-holy-powerinfusion',
           maxRank: 1,
           pos: { row: 7, col: 2 },
           requires: { row: 5, col: 2 },
@@ -210,7 +211,7 @@ export const priest: WowClass = {
         {
           id: 'twilight-focus',
           name: 'Twilight Focus',
-          icon: '',
+          icon: 'spell-holy-divineprovidence',
           maxRank: 3,
           pos: { row: 1, col: 1 },
           // DERIVED 2026-09-13: the 23-base three-rank step is 23/46/70 — rank 2
@@ -222,7 +223,7 @@ export const priest: WowClass = {
         {
           id: 'improved-renew',
           name: 'Improved Renew',
-          icon: '',
+          icon: 'spell-holy-renew',
           maxRank: 3,
           pos: { row: 1, col: 2 },
           description: 'Increases the amount healed by your Renew spell by {0}%.',
@@ -231,7 +232,7 @@ export const priest: WowClass = {
         {
           id: 'holy-specialization',
           name: 'Holy Specialization',
-          icon: '',
+          icon: 'spell-holy-sealofsalvation',
           maxRank: 5,
           pos: { row: 1, col: 3 },
           description: 'Increases the critical effect chance of your Holy spells by {0}%.',
@@ -240,7 +241,7 @@ export const priest: WowClass = {
         {
           id: 'spell-warding',
           name: 'Spell Warding',
-          icon: '',
+          icon: 'spell-holy-spellwarding',
           maxRank: 5,
           pos: { row: 2, col: 2 },
           description: 'Reduces all spell damage taken by {0}%.',
@@ -249,7 +250,7 @@ export const priest: WowClass = {
         {
           id: 'divine-fury',
           name: 'Divine Fury',
-          icon: '',
+          icon: 'spell-holy-sealofwrath',
           maxRank: 5,
           pos: { row: 2, col: 3 },
           description:
@@ -259,7 +260,7 @@ export const priest: WowClass = {
         {
           id: 'holy-nova',
           name: 'Holy Nova',
-          icon: '',
+          icon: 'spell-holy-holynova',
           maxRank: 1,
           pos: { row: 3, col: 1 },
           description:
@@ -268,7 +269,7 @@ export const priest: WowClass = {
         {
           id: 'blessed-recovery',
           name: 'Blessed Recovery',
-          icon: '',
+          icon: 'spell-holy-blessedrecovery',
           maxRank: 3,
           pos: { row: 3, col: 2 },
           description:
@@ -278,7 +279,7 @@ export const priest: WowClass = {
         {
           id: 'inspiration',
           name: 'Inspiration',
-          icon: '',
+          icon: 'spell-holy-layonhands',
           maxRank: 3,
           pos: { row: 3, col: 4 },
           description:
@@ -288,7 +289,7 @@ export const priest: WowClass = {
         {
           id: 'holy-reach',
           name: 'Holy Reach',
-          icon: '',
+          icon: 'spell-holy-purify',
           maxRank: 2,
           pos: { row: 4, col: 1 },
           description:
@@ -298,7 +299,7 @@ export const priest: WowClass = {
         {
           id: 'improved-healing',
           name: 'Improved Healing',
-          icon: '',
+          icon: 'spell-holy-heal02',
           maxRank: 3,
           pos: { row: 4, col: 2 },
           description:
@@ -308,7 +309,7 @@ export const priest: WowClass = {
         {
           id: 'searing-light',
           name: 'Searing Light',
-          icon: '',
+          icon: 'spell-holy-searinglightpriest',
           maxRank: 2,
           pos: { row: 4, col: 3 },
           requires: { row: 2, col: 3 },
@@ -319,7 +320,7 @@ export const priest: WowClass = {
         {
           id: 'binding-heal',
           name: 'Binding Heal',
-          icon: '',
+          icon: 'spell-holy-blindingheal',
           maxRank: 1,
           pos: { row: 4, col: 4 },
           description:
@@ -328,7 +329,7 @@ export const priest: WowClass = {
         {
           id: 'litany-of-light',
           name: 'Litany of Light',
-          icon: '',
+          icon: 'spell-holy-divinehymn',
           maxRank: 2,
           pos: { row: 5, col: 1 },
           description:
@@ -338,7 +339,7 @@ export const priest: WowClass = {
         {
           id: 'spirit-of-redemption',
           name: 'Spirit of Redemption',
-          icon: '',
+          icon: 'inv-enchant-essenceeternallarge',
           maxRank: 1,
           pos: { row: 5, col: 2 },
           description:
@@ -347,7 +348,7 @@ export const priest: WowClass = {
         {
           id: 'spiritual-guidance',
           name: 'Spiritual Guidance',
-          icon: '',
+          icon: 'spell-holy-spiritualguidence',
           maxRank: 5,
           pos: { row: 5, col: 3 },
           description:
@@ -357,7 +358,7 @@ export const priest: WowClass = {
         {
           id: 'spiritual-healing',
           name: 'Spiritual Healing',
-          icon: '',
+          icon: 'spell-nature-moonglow',
           maxRank: 3,
           pos: { row: 6, col: 3 },
           description: 'Increases the amount healed by your spells by {0}%.',
@@ -366,7 +367,7 @@ export const priest: WowClass = {
         {
           id: 'prayer-of-mending',
           name: 'Prayer of Mending',
-          icon: '',
+          icon: 'spell-holy-prayerofmendingtga',
           maxRank: 1,
           pos: { row: 7, col: 2 },
           requires: { row: 5, col: 2 },
@@ -383,7 +384,7 @@ export const priest: WowClass = {
         {
           id: 'shadow-focus',
           name: 'Shadow Focus',
-          icon: '',
+          icon: 'spell-shadow-burningspirit',
           maxRank: 5,
           pos: { row: 1, col: 1 },
           description: 'Increases your chance to hit with your Shadow spells by {0}%.',
@@ -392,7 +393,7 @@ export const priest: WowClass = {
         {
           id: 'blackout',
           name: 'Blackout',
-          icon: '',
+          icon: 'spell-shadow-gathershadows',
           maxRank: 5,
           pos: { row: 1, col: 2 },
           description:
@@ -402,7 +403,7 @@ export const priest: WowClass = {
         {
           id: 'spirit-tap',
           name: 'Spirit Tap',
-          icon: '',
+          icon: 'spell-shadow-requiem',
           maxRank: 5,
           pos: { row: 1, col: 3 },
           description:
@@ -412,7 +413,7 @@ export const priest: WowClass = {
         {
           id: 'shadow-affinity',
           name: 'Shadow Affinity',
-          icon: '',
+          icon: 'spell-shadow-shadowward',
           maxRank: 3,
           pos: { row: 2, col: 1 },
           description: 'Reduces the threat generated by your Shadow spells by {0}%.',
@@ -421,7 +422,7 @@ export const priest: WowClass = {
         {
           id: 'improved-shadow-word-pain',
           name: 'Improved Shadow Word: Pain',
-          icon: '',
+          icon: 'spell-shadow-shadowwordpain',
           maxRank: 2,
           pos: { row: 2, col: 3 },
           description: 'Increases the duration of your Shadow Word: Pain spell by {0} sec.',
@@ -430,7 +431,7 @@ export const priest: WowClass = {
         {
           id: 'shadow-reach',
           name: 'Shadow Reach',
-          icon: '',
+          icon: 'spell-shadow-chilltouch',
           maxRank: 2,
           pos: { row: 2, col: 4 },
           description: 'Increases the range of your offensive Shadow spells by {0}%.',
@@ -439,7 +440,7 @@ export const priest: WowClass = {
         {
           id: 'improved-mind-blast',
           name: 'Improved Mind Blast',
-          icon: '',
+          icon: 'spell-shadow-unholyfrenzy',
           maxRank: 5,
           pos: { row: 3, col: 1 },
           description: 'Reduces the cooldown of your Mind Blast spell by {0} sec.',
@@ -448,7 +449,7 @@ export const priest: WowClass = {
         {
           id: 'improved-psychic-scream',
           name: 'Improved Psychic Scream',
-          icon: '',
+          icon: 'spell-shadow-psychicscream',
           maxRank: 2,
           pos: { row: 3, col: 2 },
           requires: { row: 1, col: 2 },
@@ -458,7 +459,7 @@ export const priest: WowClass = {
         {
           id: 'mind-flay',
           name: 'Mind Flay',
-          icon: '',
+          icon: 'spell-shadow-siphonmana',
           maxRank: 1,
           pos: { row: 3, col: 3 },
           description:
@@ -467,7 +468,7 @@ export const priest: WowClass = {
         {
           id: 'improved-mind-flay',
           name: 'Improved Mind Flay',
-          icon: '',
+          icon: 'spell-shadow-siphonmana',
           maxRank: 2,
           pos: { row: 3, col: 4 },
           requires: { row: 3, col: 3 },
@@ -480,7 +481,7 @@ export const priest: WowClass = {
         {
           id: 'improved-fade',
           name: 'Improved Fade',
-          icon: '',
+          icon: 'spell-magic-lesserinvisibilty',
           maxRank: 2,
           pos: { row: 4, col: 1 },
           description: 'Decreases the cooldown of your Fade ability by {0} sec.',
@@ -489,7 +490,7 @@ export const priest: WowClass = {
         {
           id: 'vampiric-embrace',
           name: 'Vampiric Embrace',
-          icon: '',
+          icon: 'spell-shadow-unsummonbuilding',
           maxRank: 1,
           pos: { row: 4, col: 2 },
           description:
@@ -498,7 +499,7 @@ export const priest: WowClass = {
         {
           id: 'shadow-weaving',
           name: 'Shadow Weaving',
-          icon: '',
+          icon: 'spell-shadow-blackplague',
           maxRank: 3,
           pos: { row: 4, col: 3 },
           description:
@@ -508,7 +509,7 @@ export const priest: WowClass = {
         {
           id: 'silence',
           name: 'Silence',
-          icon: '',
+          icon: 'spell-shadow-impphaseshift',
           maxRank: 1,
           pos: { row: 5, col: 1 },
           description:
@@ -517,7 +518,7 @@ export const priest: WowClass = {
         {
           id: 'devouring-contagion',
           name: 'Devouring Contagion',
-          icon: '',
+          icon: 'spell-shadow-devouringplague',
           maxRank: 2,
           pos: { row: 5, col: 3 },
           description:
@@ -527,7 +528,7 @@ export const priest: WowClass = {
         {
           id: 'early-demise',
           name: 'Early Demise',
-          icon: '',
+          icon: 'spell-shadow-painandsuffering',
           maxRank: 2,
           pos: { row: 6, col: 1 },
           description:
@@ -537,7 +538,7 @@ export const priest: WowClass = {
         {
           id: 'darkness',
           name: 'Darkness',
-          icon: '',
+          icon: 'spell-shadow-twilight',
           maxRank: 5,
           pos: { row: 6, col: 3 },
           description: 'Increases your Shadow damage done by {0}%.',
@@ -546,7 +547,7 @@ export const priest: WowClass = {
         {
           id: 'shadowform',
           name: 'Shadowform',
-          icon: '',
+          icon: 'spell-shadow-shadowform',
           maxRank: 1,
           pos: { row: 7, col: 2 },
           requires: { row: 4, col: 2 },

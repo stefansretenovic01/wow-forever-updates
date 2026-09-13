@@ -294,8 +294,16 @@ uses and **sets the extension from the file's magic number, not its name** —
 the background arrived as an AVIF called `background.jpg`, which would have been
 served with the wrong `Content-Type`. `TalentIcon` additionally probes
 `.jpg` / `.png` / `.webp` at runtime, so swapping an icon's format needs no data
-edit. Per-talent art does not exist yet; those icons render as initials.
-Tree backgrounds land in `public/backgrounds/` under the same `spec-` prefix.
+edit. Tree backgrounds land in `public/backgrounds/` under the same `spec-`
+prefix.
+
+Per-talent art is in for 245 of the 315 talents, matched to the game's own icon
+by talent **name** — first against the 1.12 talent of that name in the same
+class, then against the modern spell of that name where this version borrowed a
+later one. The other 70 keep `icon: ''` and render as initials, which is the
+designed fallback rather than a gap; `docs/questions/talent-icons.md` lists them
+with candidates. Two tests guard the slugs: every non-empty icon and every tree
+background must have a file in `public/`.
 
 ## 7. Snippets
 

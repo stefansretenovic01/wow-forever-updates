@@ -169,15 +169,29 @@ talent-frame paintings now sit behind the grids, sourced from Wowhead's CDN
 Blizzard art; no licence was checked, which is the same footing as the class
 and spec icons already in the repo.
 
-The tab-id → spec mapping is not documented anywhere reachable — Wowhead's
-calculator is client-rendered and the page ships no id table — so it was
-recovered from the DBC ids and **verified by looking at all 27 images**. 25 are
-unmistakable (a library for Arcane, a volcano for Fire, an ice cave for Frost,
-Stormwind for Protection). The pair worth a second opinion is Shaman
-**Elemental (261)** — a violet storm — against **Enhancement (263)** — lightning
-over a canyon; both are lightning imagery and a swap would not be obvious. If
-one looks wrong in game, the fix is to swap two filenames in
-`assets/spec-backgrounds/` and re-run `npm run assets`.
+The tab-id → spec mapping is not served by the talent calculator — it is
+client-rendered and ships no id table — so it was first recovered from the DBC
+ids and checked by looking at all 27 paintings, which settles 25 of them on
+sight (a library for Arcane, a volcano for Fire, Stormwind for Protection).
+The two that art alone cannot settle are Shaman **Elemental (261)**, a violet
+storm, and **Enhancement (263)**, lightning over a canyon.
+
+Both were then **confirmed from data**, while sourcing talent icons: Wowhead's
+Classic per-class spell listings tag every talent spell with its `talentspec`
+id, and 261 carries Convection, Concussion and Call of Flame while 263 carries
+Enhancing Totems and Elemental Weapons. All 27 assignments are right. If a
+background ever does look wrong, the fix is to swap two filenames in
+`assets/spec-backgrounds/` and re-run `npm run assets` — nothing references
+them by anything but the spec icon's slug.
+
+**Talent icons were matched by name, never by eye.** Two automatic passes over
+Wowhead, both keyed on the talent's name: the 1.12 talent of that name in the
+same class (217), then the modern spell of that name where the name is a later
+borrowing — Lava Burst, Hot Streak, Penance (28). A same-name hit with no class
+breadcrumb was **rejected**, which is the rule worth keeping: `Pandemic` matches
+a Death Knight spell and `Vitality` a shield enchantment, and a plausible-but-
+wrong icon is worse than initials, because nobody will ever re-check it. The 70
+that found nothing are in `docs/questions/talent-icons.md` with candidates.
 
 **Two colours deviate from canonical, for contrast.** `#EF4444` scored 4.16:1
 and Shaman's `#0070DD` scored 3.25:1 against the card background. They are

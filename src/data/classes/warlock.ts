@@ -14,8 +14,9 @@ import { CLASSIC_RULES, type WowClass } from '@/data/types'
  * connector between Pyroclasm and Bane of Havoc, which is not a prerequisite —
  * Pyroclasm requires Intensity, and Bane of Havoc feeds Incinerate on row 7.
  *
- * The class and spec icons are real; per-talent art hasn't been collected yet,
- * so every talent carries an empty `icon` and renders as initials.
+ * Talent icons are the real ones wherever a name matched a known spell, and
+ * hand-picked otherwise: 52 of 52. The other 0 keep an empty `icon`
+ * and render as initials; they are listed in docs/questions/talent-icons.md.
  */
 export const warlock: WowClass = {
   id: 'warlock',
@@ -32,7 +33,7 @@ export const warlock: WowClass = {
         {
           id: 'improved-life-tap',
           name: 'Improved Life Tap',
-          icon: '',
+          icon: 'spell-shadow-burningspirit',
           maxRank: 2,
           pos: { row: 1, col: 1 },
           description: 'Increases the amount of Mana awarded by your Life Tap spell by {0}%.',
@@ -41,7 +42,7 @@ export const warlock: WowClass = {
         {
           id: 'suppression',
           name: 'Suppression',
-          icon: '',
+          icon: 'spell-shadow-unsummonbuilding',
           maxRank: 5,
           pos: { row: 1, col: 2 },
           description:
@@ -51,7 +52,7 @@ export const warlock: WowClass = {
         {
           id: 'improved-corruption',
           name: 'Improved Corruption',
-          icon: '',
+          icon: 'spell-shadow-abominationexplosion',
           maxRank: 5,
           pos: { row: 1, col: 3 },
           // At rank 5 this removes the whole 2 sec cast, which is the usual
@@ -63,7 +64,7 @@ export const warlock: WowClass = {
         {
           id: 'malediction',
           name: 'Malediction',
-          icon: '',
+          icon: 'spell-shadow-curseofachimonde',
           maxRank: 5,
           pos: { row: 2, col: 1 },
           description: 'Increases all periodic damage done by your Warlock spells by {0}%.',
@@ -72,7 +73,7 @@ export const warlock: WowClass = {
         {
           id: 'soul-harvesting',
           name: 'Soul Harvesting',
-          icon: '',
+          icon: 'spell-shadow-soulgem',
           maxRank: 2,
           pos: { row: 2, col: 2 },
           description:
@@ -82,7 +83,7 @@ export const warlock: WowClass = {
         {
           id: 'improved-drains',
           name: 'Improved Drains',
-          icon: '',
+          icon: 'spell-shadow-haunting',
           maxRank: 3,
           pos: { row: 2, col: 3 },
           description:
@@ -92,7 +93,7 @@ export const warlock: WowClass = {
         {
           id: 'improved-bane-of-agony',
           name: 'Improved Bane of Agony',
-          icon: '',
+          icon: 'spell-shadow-curseofsargeras',
           maxRank: 2,
           pos: { row: 3, col: 1 },
           description: 'Increases the damage done by your Bane of Agony by {0}%.',
@@ -101,7 +102,7 @@ export const warlock: WowClass = {
         {
           id: 'fel-concentration',
           name: 'Fel Concentration',
-          icon: '',
+          icon: 'spell-shadow-fingerofdeath',
           maxRank: 3,
           pos: { row: 3, col: 2 },
           // DERIVED 2026-09-13: the 23-base three-rank step is 23/46/70 — rank 2
@@ -113,7 +114,7 @@ export const warlock: WowClass = {
         {
           id: 'amplify-curse',
           name: 'Amplify Curse',
-          icon: '',
+          icon: 'spell-shadow-contagion',
           maxRank: 1,
           pos: { row: 3, col: 3 },
           description:
@@ -122,7 +123,7 @@ export const warlock: WowClass = {
         {
           id: 'pandemic',
           name: 'Pandemic',
-          icon: '',
+          icon: 'spell-shadow-unstableaffliction-2',
           maxRank: 3,
           pos: { row: 3, col: 4 },
           // DERIVED 2026-09-13 from Mage's Improved Scorch, confirmed in game as
@@ -134,7 +135,7 @@ export const warlock: WowClass = {
         {
           id: 'malevolence',
           name: 'Malevolence',
-          icon: '',
+          icon: 'inv-ability-hellcallerwarlock-malevolence',
           maxRank: 5,
           pos: { row: 4, col: 1 },
           description: 'Increases the critical effect chance of your Shadow spells by {0}%.',
@@ -143,7 +144,7 @@ export const warlock: WowClass = {
         {
           id: 'nightfall',
           name: 'Nightfall',
-          icon: '',
+          icon: 'spell-shadow-twilight',
           maxRank: 2,
           pos: { row: 4, col: 2 },
           // Only the proc chance scales; the 100% cast-time reduction is the
@@ -155,7 +156,7 @@ export const warlock: WowClass = {
         {
           id: 'curse-of-exhaustion',
           name: 'Curse of Exhaustion',
-          icon: '',
+          icon: 'spell-shadow-grimward',
           maxRank: 1,
           pos: { row: 4, col: 3 },
           requires: { row: 3, col: 3 },
@@ -165,7 +166,7 @@ export const warlock: WowClass = {
         {
           id: 'siphon-life',
           name: 'Siphon Life',
-          icon: '',
+          icon: 'spell-shadow-requiem',
           maxRank: 1,
           pos: { row: 5, col: 2 },
           description:
@@ -174,7 +175,7 @@ export const warlock: WowClass = {
         {
           id: 'soul-siphon',
           name: 'Soul Siphon',
-          icon: '',
+          icon: 'ability-warlock-soulsiphon',
           maxRank: 3,
           pos: { row: 5, col: 3 },
           // CONFIRMED in game 2026-09-13: the healing penalty does not scale, and
@@ -187,7 +188,7 @@ export const warlock: WowClass = {
         {
           id: 'shadow-mastery',
           name: 'Shadow Mastery',
-          icon: '',
+          icon: 'spell-shadow-shadetruesight',
           maxRank: 5,
           pos: { row: 6, col: 3 },
           description: 'Increases the damage dealt or life drained by your Shadow spells by {0}%.',
@@ -196,7 +197,7 @@ export const warlock: WowClass = {
         {
           id: 'drain-hope',
           name: 'Drain Hope',
-          icon: '',
+          icon: 'spell-shadow-lifedrain02',
           maxRank: 1,
           pos: { row: 7, col: 2 },
           requires: { row: 5, col: 2 },
@@ -213,7 +214,7 @@ export const warlock: WowClass = {
         {
           id: 'improved-health-funnel',
           name: 'Improved Health Funnel',
-          icon: '',
+          icon: 'spell-shadow-lifedrain',
           maxRank: 2,
           pos: { row: 1, col: 1 },
           // CONFIRMED in game 2026-09-13: the threat reduction does reach 100%.
@@ -224,7 +225,7 @@ export const warlock: WowClass = {
         {
           id: 'improved-imp',
           name: 'Improved Imp',
-          icon: '',
+          icon: 'spell-shadow-summonimp',
           maxRank: 3,
           pos: { row: 1, col: 2 },
           description:
@@ -234,7 +235,7 @@ export const warlock: WowClass = {
         {
           id: 'demonic-embrace',
           name: 'Demonic Embrace',
-          icon: '',
+          icon: 'spell-shadow-metamorphosis',
           maxRank: 5,
           pos: { row: 1, col: 3 },
           description: 'Increases your total Stamina by {0}%.',
@@ -243,7 +244,7 @@ export const warlock: WowClass = {
         {
           id: 'unholy-power',
           name: 'Unholy Power',
-          icon: '',
+          icon: 'spell-shadow-shadowworddominate',
           maxRank: 5,
           pos: { row: 1, col: 4 },
           description:
@@ -253,7 +254,7 @@ export const warlock: WowClass = {
         {
           id: 'demonic-aegis',
           name: 'Demonic Aegis',
-          icon: '',
+          icon: 'spell-shadow-ragingscream',
           maxRank: 2,
           pos: { row: 2, col: 1 },
           description:
@@ -263,7 +264,7 @@ export const warlock: WowClass = {
         {
           id: 'improved-voidwalker',
           name: 'Improved Voidwalker',
-          icon: '',
+          icon: 'spell-shadow-summonvoidwalker',
           maxRank: 3,
           pos: { row: 2, col: 2 },
           description:
@@ -273,7 +274,7 @@ export const warlock: WowClass = {
         {
           id: 'fel-vitality',
           name: 'Fel Vitality',
-          icon: '',
+          icon: 'spell-shadow-demonictactics',
           maxRank: 3,
           pos: { row: 2, col: 3 },
           description:
@@ -283,7 +284,7 @@ export const warlock: WowClass = {
         {
           id: 'demonic-energies',
           name: 'Demonic Energies',
-          icon: '',
+          icon: 'spell-shadow-demonicempathy',
           maxRank: 2,
           pos: { row: 2, col: 4 },
           // CONFIRMED in game 2026-09-13: at 2/2 the demon gains the full amount
@@ -295,7 +296,7 @@ export const warlock: WowClass = {
         {
           id: 'improved-sayaad',
           name: 'Improved Sayaad',
-          icon: '',
+          icon: 'ability-warlock-randomizesuccubusincubus',
           maxRank: 3,
           pos: { row: 3, col: 1 },
           description:
@@ -305,7 +306,7 @@ export const warlock: WowClass = {
         {
           id: 'demonic-sacrifice',
           name: 'Demonic Sacrifice',
-          icon: '',
+          icon: 'spell-shadow-psychicscream',
           maxRank: 1,
           pos: { row: 3, col: 2 },
           description:
@@ -314,7 +315,7 @@ export const warlock: WowClass = {
         {
           id: 'master-summoner',
           name: 'Master Summoner',
-          icon: '',
+          icon: 'spell-shadow-impphaseshift',
           maxRank: 2,
           pos: { row: 3, col: 3 },
           description:
@@ -324,7 +325,7 @@ export const warlock: WowClass = {
         {
           id: 'decimation',
           name: 'Decimation',
-          icon: '',
+          icon: 'spell-fire-firebolt',
           maxRank: 2,
           pos: { row: 4, col: 1 },
           // CONFIRMED in game 2026-09-13: 45/90 — every number doubles.
@@ -335,7 +336,7 @@ export const warlock: WowClass = {
         {
           id: 'fel-domination',
           name: 'Fel Domination',
-          icon: '',
+          icon: 'spell-nature-removecurse',
           maxRank: 1,
           pos: { row: 4, col: 3 },
           requires: { row: 3, col: 3 },
@@ -345,7 +346,7 @@ export const warlock: WowClass = {
         {
           id: 'demonic-brand',
           name: 'Demonic Brand',
-          icon: '',
+          icon: 'spell-shadow-curseofmannoroth',
           maxRank: 3,
           pos: { row: 4, col: 4 },
           // CONFIRMED in game 2026-09-13: damage range is 39 to 42 — the lower
@@ -358,7 +359,7 @@ export const warlock: WowClass = {
         {
           id: 'improved-felhunter',
           name: 'Improved Felhunter',
-          icon: '',
+          icon: 'spell-shadow-summonfelhunter',
           maxRank: 3,
           pos: { row: 5, col: 1 },
           description:
@@ -368,7 +369,7 @@ export const warlock: WowClass = {
         {
           id: 'soul-link',
           name: 'Soul Link',
-          icon: '',
+          icon: 'spell-shadow-gathershadows',
           maxRank: 1,
           pos: { row: 5, col: 2 },
           requires: { row: 3, col: 2 },
@@ -378,7 +379,7 @@ export const warlock: WowClass = {
         {
           id: 'demonic-knowledge',
           name: 'Demonic Knowledge',
-          icon: '',
+          icon: 'ability-warlock-improveddemonictactics',
           maxRank: 3,
           pos: { row: 5, col: 3 },
           // DERIVED 2026-09-13 from Mage's Improved Scorch, confirmed in game as
@@ -390,7 +391,7 @@ export const warlock: WowClass = {
         {
           id: 'master-demonologist',
           name: 'Master Demonologist',
-          icon: '',
+          icon: 'spell-shadow-shadowpact',
           maxRank: 5,
           pos: { row: 6, col: 3 },
           description:
@@ -400,7 +401,7 @@ export const warlock: WowClass = {
         {
           id: 'demonic-pact',
           name: 'Demonic Pact',
-          icon: '',
+          icon: 'spell-shadow-demonicpact',
           maxRank: 1,
           pos: { row: 7, col: 2 },
           requires: { row: 5, col: 2 },
@@ -419,7 +420,7 @@ export const warlock: WowClass = {
         {
           id: 'destructive-reach',
           name: 'Destructive Reach',
-          icon: '',
+          icon: 'spell-shadow-corpseexplode',
           maxRank: 2,
           pos: { row: 1, col: 1 },
           description: 'Increases the range of your damaging spells by {0}%.',
@@ -428,7 +429,7 @@ export const warlock: WowClass = {
         {
           id: 'improved-shadow-bolt',
           name: 'Improved Shadow Bolt',
-          icon: '',
+          icon: 'spell-shadow-shadowbolt',
           maxRank: 5,
           pos: { row: 1, col: 2 },
           description:
@@ -438,7 +439,7 @@ export const warlock: WowClass = {
         {
           id: 'bane',
           name: 'Bane',
-          icon: '',
+          icon: 'spell-shadow-deathpact',
           maxRank: 5,
           pos: { row: 1, col: 3 },
           description:
@@ -448,7 +449,7 @@ export const warlock: WowClass = {
         {
           id: 'molten-skin',
           name: 'Molten Skin',
-          icon: '',
+          icon: 'ability-mage-moltenarmor',
           maxRank: 5,
           pos: { row: 2, col: 1 },
           description: 'Reduces all damage taken by {0}%.',
@@ -457,7 +458,7 @@ export const warlock: WowClass = {
         {
           id: 'cataclysm',
           name: 'Cataclysm',
-          icon: '',
+          icon: 'spell-fire-windsofwoe',
           maxRank: 3,
           pos: { row: 2, col: 2 },
           description: 'Reduces the Mana cost of your Destruction spells by {0}%.',
@@ -466,7 +467,7 @@ export const warlock: WowClass = {
         {
           id: 'aftermath',
           name: 'Aftermath',
-          icon: '',
+          icon: 'spell-fire-fire',
           maxRank: 5,
           pos: { row: 2, col: 3 },
           // CONFIRMED in game 2026-09-13: the Daze chance is flat at 20% and only
@@ -478,7 +479,7 @@ export const warlock: WowClass = {
         {
           id: 'ruin',
           name: 'Ruin',
-          icon: '',
+          icon: 'spell-shadow-shadowwordpain',
           maxRank: 5,
           pos: { row: 3, col: 2 },
           description:
@@ -488,7 +489,7 @@ export const warlock: WowClass = {
         {
           id: 'shadowburn',
           name: 'Shadowburn',
-          icon: '',
+          icon: 'spell-shadow-scourgebuild',
           maxRank: 1,
           pos: { row: 3, col: 3 },
           description:
@@ -497,7 +498,7 @@ export const warlock: WowClass = {
         {
           id: 'intensity',
           name: 'Intensity',
-          icon: '',
+          icon: 'spell-fire-lavaspawn',
           maxRank: 3,
           pos: { row: 4, col: 1 },
           // DERIVED 2026-09-13: 23-base three-rank step, 23/46/70. Same as
@@ -509,7 +510,7 @@ export const warlock: WowClass = {
         {
           id: 'agonizing-flames',
           name: 'Agonizing Flames',
-          icon: '',
+          icon: 'ability-warlock-moltencore',
           maxRank: 3,
           pos: { row: 4, col: 2 },
           description:
@@ -519,7 +520,7 @@ export const warlock: WowClass = {
         {
           id: 'conflagrate',
           name: 'Conflagrate',
-          icon: '',
+          icon: 'spell-fire-fireball',
           maxRank: 1,
           pos: { row: 4, col: 3 },
           requires: { row: 3, col: 3 },
@@ -529,7 +530,7 @@ export const warlock: WowClass = {
         {
           id: 'pyroclasm',
           name: 'Pyroclasm',
-          icon: '',
+          icon: 'spell-fire-volcano',
           maxRank: 2,
           pos: { row: 5, col: 1 },
           requires: { row: 4, col: 1 },
@@ -542,7 +543,7 @@ export const warlock: WowClass = {
         {
           id: 'bane-of-havoc',
           name: 'Bane of Havoc',
-          icon: '',
+          icon: 'warlock-pvp-banehavoc',
           maxRank: 1,
           pos: { row: 5, col: 2 },
           // There is a short horizontal connector drawn between this talent and
@@ -554,7 +555,7 @@ export const warlock: WowClass = {
         {
           id: 'fire-and-brimstone',
           name: 'Fire and Brimstone',
-          icon: '',
+          icon: 'ability-warlock-fireandbrimstone',
           maxRank: 3,
           pos: { row: 5, col: 3 },
           requires: { row: 4, col: 3 },
@@ -564,7 +565,7 @@ export const warlock: WowClass = {
         {
           id: 'shadow-and-flame',
           name: 'Shadow and Flame',
-          icon: '',
+          icon: 'spell-shadow-shadowandflame',
           maxRank: 5,
           pos: { row: 6, col: 3 },
           // CONFIRMED in game 2026-09-13: both proc chances do reach 100% at 5/5.
@@ -575,7 +576,7 @@ export const warlock: WowClass = {
         {
           id: 'incinerate',
           name: 'Incinerate',
-          icon: '',
+          icon: 'spell-fire-burnout',
           maxRank: 1,
           pos: { row: 7, col: 2 },
           requires: { row: 5, col: 2 },

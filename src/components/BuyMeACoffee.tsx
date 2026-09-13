@@ -8,7 +8,7 @@ const PROFILE_URL = "https://buymeacoffee.com/stefdev";
 // top of someone mid-click. The repeat is slow on purpose: a button that hops
 // every few seconds reads as an ad.
 const FIRST_BOUNCE_MS = 12_000;
-const REPEAT_BOUNCE_MS = 60_000;
+const REPEAT_BOUNCE_MS = 180_000;
 
 /**
  * Support link, as a floating button rather than Buy Me a Coffee's own embed.

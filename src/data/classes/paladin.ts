@@ -11,8 +11,9 @@ import { CLASSIC_RULES, type WowClass } from '@/data/types'
  * direction. Everything the division didn't land cleanly on has since been
  * checked in game and carries a `CONFIRMED` or `DERIVED` comment.
  *
- * The class and spec icons are real; per-talent art hasn't been collected yet,
- * so every talent carries an empty `icon` and renders as initials.
+ * Talent icons are the real ones wherever a name matched a known spell, and
+ * hand-picked otherwise: 52 of 52. The other 0 keep an empty `icon`
+ * and render as initials; they are listed in docs/questions/talent-icons.md.
  */
 export const paladin: WowClass = {
   id: 'paladin',
@@ -29,7 +30,7 @@ export const paladin: WowClass = {
         {
           id: 'improved-holy-strike',
           name: 'Improved Holy Strike',
-          icon: '',
+          icon: 'spell-holy-crusaderstrike',
           maxRank: 2,
           pos: { row: 1, col: 1 },
           description: 'Reduces the cooldown of your Holy Strike ability by {0} sec.',
@@ -38,7 +39,7 @@ export const paladin: WowClass = {
         {
           id: 'divine-strength',
           name: 'Divine Strength',
-          icon: '',
+          icon: 'ability-golemthunderclap',
           maxRank: 5,
           pos: { row: 1, col: 2 },
           description: 'Increases your Strength by {0}%.',
@@ -47,7 +48,7 @@ export const paladin: WowClass = {
         {
           id: 'divine-intellect',
           name: 'Divine Intellect',
-          icon: '',
+          icon: 'spell-nature-sleep',
           maxRank: 5,
           pos: { row: 1, col: 3 },
           // Tooltip was at 5/5 showing 10%, so rank 1 is 2%.
@@ -57,7 +58,7 @@ export const paladin: WowClass = {
         {
           id: 'healing-light',
           name: 'Healing Light',
-          icon: '',
+          icon: 'spell-holy-holybolt',
           maxRank: 3,
           pos: { row: 2, col: 1 },
           // Tooltip was at 3/3 showing 12%.
@@ -68,7 +69,7 @@ export const paladin: WowClass = {
         {
           id: 'spiritual-focus',
           name: 'Spiritual Focus',
-          icon: '',
+          icon: 'spell-arcane-blink',
           maxRank: 2,
           pos: { row: 2, col: 2 },
           // CONFIRMED in game 2026-09-13: 35/70.
@@ -79,7 +80,7 @@ export const paladin: WowClass = {
         {
           id: 'improved-seals',
           name: 'Improved Seals',
-          icon: '',
+          icon: 'spell-holy-sealofwrath',
           maxRank: 3,
           pos: { row: 2, col: 3 },
           description: 'Increases the damage done by your Seals and Judgements by {0}%.',
@@ -88,7 +89,7 @@ export const paladin: WowClass = {
         {
           id: 'unyielding-faith',
           name: 'Unyielding Faith',
-          icon: '',
+          icon: 'spell-holy-unyieldingfaith',
           maxRank: 2,
           pos: { row: 2, col: 4 },
           // The tooltip ran off the right edge of the recording in every frame
@@ -99,7 +100,7 @@ export const paladin: WowClass = {
         {
           id: 'voice-of-truth',
           name: 'Voice of Truth',
-          icon: '',
+          icon: 'spell-holy-holyguidance',
           maxRank: 1,
           pos: { row: 3, col: 1 },
           description:
@@ -108,7 +109,7 @@ export const paladin: WowClass = {
         {
           id: 'reverence',
           name: 'Reverence',
-          icon: '',
+          icon: 'spell-holy-sealofwisdom',
           maxRank: 3,
           pos: { row: 3, col: 2 },
           // Tooltip was at 3/3 showing 30%.
@@ -118,7 +119,7 @@ export const paladin: WowClass = {
         {
           id: 'purifying-power',
           name: 'Purifying Power',
-          icon: '',
+          icon: 'spell-holy-purifyingpower',
           maxRank: 2,
           pos: { row: 3, col: 3 },
           // CONFIRMED in game 2026-09-13: rank 1 is 16%, not the 16.5 that halving
@@ -130,7 +131,7 @@ export const paladin: WowClass = {
         {
           id: 'infusion-of-light',
           name: 'Infusion of Light',
-          icon: '',
+          icon: 'ability-paladin-infusionoflight',
           maxRank: 2,
           pos: { row: 4, col: 1 },
           // Tooltip was at 2/2 showing 1.0 sec.
@@ -141,7 +142,7 @@ export const paladin: WowClass = {
         {
           id: 'illumination',
           name: 'Illumination',
-          icon: '',
+          icon: 'spell-holy-greaterheal',
           maxRank: 5,
           pos: { row: 4, col: 2 },
           requires: { row: 3, col: 2 },
@@ -154,7 +155,7 @@ export const paladin: WowClass = {
         {
           id: 'divine-favor',
           name: 'Divine Favor',
-          icon: '',
+          icon: 'spell-holy-heal',
           maxRank: 1,
           pos: { row: 4, col: 3 },
           description:
@@ -163,7 +164,7 @@ export const paladin: WowClass = {
         {
           id: 'divine-precision',
           name: 'Divine Precision',
-          icon: '',
+          icon: 'spell-holy-divinepurpose',
           maxRank: 3,
           pos: { row: 5, col: 1 },
           requires: { row: 5, col: 2 },
@@ -175,7 +176,7 @@ export const paladin: WowClass = {
         {
           id: 'holy-shock',
           name: 'Holy Shock',
-          icon: '',
+          icon: 'spell-holy-searinglight',
           maxRank: 1,
           pos: { row: 5, col: 2 },
           description:
@@ -184,7 +185,7 @@ export const paladin: WowClass = {
         {
           id: 'consecrated-ground',
           name: 'Consecrated Ground',
-          icon: '',
+          icon: 'ability-paladin-righteousvengeance',
           maxRank: 2,
           pos: { row: 5, col: 3 },
           description:
@@ -194,7 +195,7 @@ export const paladin: WowClass = {
         {
           id: 'holy-power',
           name: 'Holy Power',
-          icon: '',
+          icon: 'spell-holy-power',
           maxRank: 5,
           pos: { row: 6, col: 3 },
           description:
@@ -204,7 +205,7 @@ export const paladin: WowClass = {
         {
           id: 'lights-vigil',
           name: "Light's Vigil",
-          icon: '',
+          icon: 'spell-holy-auramastery',
           maxRank: 1,
           pos: { row: 7, col: 2 },
           requires: { row: 5, col: 2 },
@@ -221,7 +222,7 @@ export const paladin: WowClass = {
         {
           id: 'toughness',
           name: 'Toughness',
-          icon: '',
+          icon: 'spell-holy-devotion',
           maxRank: 5,
           pos: { row: 1, col: 2 },
           description: 'Increases your armor value from items by {0}%.',
@@ -230,7 +231,7 @@ export const paladin: WowClass = {
         {
           id: 'redoubt',
           name: 'Redoubt',
-          icon: '',
+          icon: 'ability-defend',
           maxRank: 5,
           pos: { row: 1, col: 3 },
           // CONFIRMED in game 2026-09-13: the 10% proc chance is flat; only the
@@ -242,7 +243,7 @@ export const paladin: WowClass = {
         {
           id: 'precision',
           name: 'Precision',
-          icon: '',
+          icon: 'ability-marksmanship',
           maxRank: 3,
           pos: { row: 2, col: 1 },
           description: 'Increases your chance to hit with all spells and attacks by {0}%.',
@@ -251,7 +252,7 @@ export const paladin: WowClass = {
         {
           id: 'guardians-favor',
           name: "Guardian's Favor",
-          icon: '',
+          icon: 'spell-holy-sealofprotection',
           maxRank: 2,
           pos: { row: 2, col: 2 },
           description:
@@ -261,7 +262,7 @@ export const paladin: WowClass = {
         {
           id: 'anticipation',
           name: 'Anticipation',
-          icon: '',
+          icon: 'spell-magic-lesserinvisibilty',
           maxRank: 5,
           pos: { row: 2, col: 4 },
           description: 'Increases your Defense Skill by {0}.',
@@ -270,7 +271,7 @@ export const paladin: WowClass = {
         {
           id: 'improved-seal-of-fury',
           name: 'Improved Seal of Fury',
-          icon: '',
+          icon: 'spell-holy-sealoffury',
           maxRank: 1,
           pos: { row: 3, col: 1 },
           description:
@@ -279,7 +280,7 @@ export const paladin: WowClass = {
         {
           id: 'improved-righteous-fury',
           name: 'Improved Righteous Fury',
-          icon: '',
+          icon: 'spell-holy-sealoffury',
           maxRank: 3,
           pos: { row: 3, col: 2 },
           description: 'While Righteous Fury is active, all damage taken is reduced by {0}%.',
@@ -288,7 +289,7 @@ export const paladin: WowClass = {
         {
           id: 'shield-specialization',
           name: 'Shield Specialization',
-          icon: '',
+          icon: 'inv-shield-06',
           maxRank: 3,
           pos: { row: 3, col: 3 },
           requires: { row: 1, col: 3 },
@@ -302,7 +303,7 @@ export const paladin: WowClass = {
         {
           id: 'sacred-duty',
           name: 'Sacred Duty',
-          icon: '',
+          icon: 'spell-holy-sealofprotection',
           maxRank: 2,
           pos: { row: 3, col: 4 },
           description:
@@ -312,7 +313,7 @@ export const paladin: WowClass = {
         {
           id: 'swift-judgement',
           name: 'Swift Judgement',
-          icon: '',
+          icon: 'ability-paladin-judgementsofthejust',
           maxRank: 1,
           pos: { row: 4, col: 1 },
           requires: { row: 3, col: 1 },
@@ -322,7 +323,7 @@ export const paladin: WowClass = {
         {
           id: 'one-handed-weapon-specialization',
           name: 'One-Handed Weapon Specialization',
-          icon: '',
+          icon: 'inv-sword-20',
           maxRank: 3,
           pos: { row: 4, col: 2 },
           description: 'Increases the damage you deal with one-handed melee weapons by {0}%.',
@@ -331,7 +332,7 @@ export const paladin: WowClass = {
         {
           id: 'improved-hammer-of-justice',
           name: 'Improved Hammer of Justice',
-          icon: '',
+          icon: 'spell-holy-sealofmight',
           maxRank: 3,
           pos: { row: 4, col: 3 },
           description: 'Decreases the cooldown of your Hammer of Justice spell by {0} sec.',
@@ -340,7 +341,7 @@ export const paladin: WowClass = {
         {
           id: 'templars-bulwark',
           name: "Templar's Bulwark",
-          icon: '',
+          icon: 'ability-paladin-shieldofthetemplar',
           maxRank: 1,
           pos: { row: 5, col: 2 },
           description:
@@ -349,7 +350,7 @@ export const paladin: WowClass = {
         {
           id: 'reckoning',
           name: 'Reckoning',
-          icon: '',
+          icon: 'spell-holy-blessingofstrength',
           maxRank: 5,
           pos: { row: 5, col: 3 },
           // CONFIRMED in game 2026-09-13: the second proc tops out at 20%, not
@@ -362,7 +363,7 @@ export const paladin: WowClass = {
         {
           id: 'iron-creed',
           name: 'Iron Creed',
-          icon: '',
+          icon: 'spell-holy-devotionaura',
           maxRank: 5,
           pos: { row: 6, col: 3 },
           // The missing "by" after "ability" is in the game text, not a typo here.
@@ -373,7 +374,7 @@ export const paladin: WowClass = {
         {
           id: 'holy-shield',
           name: 'Holy Shield',
-          icon: '',
+          icon: 'classic-spell-holy-blessingofprotection',
           maxRank: 1,
           pos: { row: 7, col: 2 },
           requires: { row: 5, col: 2 },
@@ -390,7 +391,7 @@ export const paladin: WowClass = {
         {
           id: 'deflection',
           name: 'Deflection',
-          icon: '',
+          icon: 'ability-parry',
           maxRank: 5,
           pos: { row: 1, col: 2 },
           description: 'Increases your Parry chance by {0}%.',
@@ -399,7 +400,7 @@ export const paladin: WowClass = {
         {
           id: 'benediction',
           name: 'Benediction',
-          icon: '',
+          icon: 'spell-frost-windwalkon',
           maxRank: 3,
           pos: { row: 1, col: 3 },
           description: 'Reduces the Mana cost of all instant cast spells and abilities by {0}%.',
@@ -408,7 +409,7 @@ export const paladin: WowClass = {
         {
           id: 'improved-judgement',
           name: 'Improved Judgement',
-          icon: '',
+          icon: 'spell-holy-righteousfury',
           maxRank: 2,
           pos: { row: 2, col: 1 },
           description: 'Decreases the cooldown of your Judgement ability by {0} sec.',
@@ -417,7 +418,7 @@ export const paladin: WowClass = {
         {
           id: 'holy-conduit',
           name: 'Holy Conduit',
-          icon: '',
+          icon: 'spell-holy-surgeoflight',
           maxRank: 2,
           pos: { row: 2, col: 2 },
           description:
@@ -427,7 +428,7 @@ export const paladin: WowClass = {
         {
           id: 'conviction',
           name: 'Conviction',
-          icon: '',
+          icon: 'spell-holy-retributionaura',
           maxRank: 5,
           pos: { row: 2, col: 3 },
           description: 'Increases your chance to get a critical strike with melee attacks by {0}%.',
@@ -436,7 +437,7 @@ export const paladin: WowClass = {
         {
           id: 'vindication',
           name: 'Vindication',
-          icon: '',
+          icon: 'spell-holy-vindication',
           maxRank: 3,
           pos: { row: 3, col: 1 },
           description:
@@ -446,7 +447,7 @@ export const paladin: WowClass = {
         {
           id: 'sanctified-judgement',
           name: 'Sanctified Judgement',
-          icon: '',
+          icon: 'ability-paladin-judgementofthewise',
           maxRank: 3,
           pos: { row: 3, col: 2 },
           // CONFIRMED in game 2026-09-13: the chance scales to 100% but the Mana
@@ -459,7 +460,7 @@ export const paladin: WowClass = {
         {
           id: 'seal-of-command',
           name: 'Seal of Command',
-          icon: '',
+          icon: 'ability-warrior-innerrage',
           maxRank: 1,
           pos: { row: 3, col: 3 },
           description:
@@ -468,7 +469,7 @@ export const paladin: WowClass = {
         {
           id: 'pursuit-of-justice',
           name: 'Pursuit of Justice',
-          icon: '',
+          icon: 'spell-holy-persuitofjustice',
           maxRank: 2,
           pos: { row: 3, col: 4 },
           description:
@@ -478,7 +479,7 @@ export const paladin: WowClass = {
         {
           id: 'eye-for-an-eye',
           name: 'Eye for an Eye',
-          icon: '',
+          icon: 'spell-holy-eyeforaneye',
           maxRank: 2,
           pos: { row: 4, col: 1 },
           description:
@@ -488,7 +489,7 @@ export const paladin: WowClass = {
         {
           id: 'sacred-arbiter',
           name: 'Sacred Arbiter',
-          icon: '',
+          icon: 'ability-paladin-hammeroftherighteous',
           maxRank: 1,
           pos: { row: 4, col: 3 },
           description:
@@ -497,7 +498,7 @@ export const paladin: WowClass = {
         {
           id: 'crusade',
           name: 'Crusade',
-          icon: '',
+          icon: 'ability-paladin-sanctifiedwrath',
           maxRank: 2,
           pos: { row: 4, col: 4 },
           description:
@@ -507,7 +508,7 @@ export const paladin: WowClass = {
         {
           id: 'two-handed-weapon-specialization',
           name: 'Two-Handed Weapon Specialization',
-          icon: '',
+          icon: 'inv-hammer-04',
           maxRank: 3,
           pos: { row: 5, col: 1 },
           description: 'Increases the damage you deal with two-handed melee weapons by {0}%.',
@@ -516,7 +517,7 @@ export const paladin: WowClass = {
         {
           id: 'vengeance',
           name: 'Vengeance',
-          icon: '',
+          icon: 'ability-racial-avatar',
           maxRank: 3,
           pos: { row: 5, col: 2 },
           requires: { row: 3, col: 2 },
@@ -527,7 +528,7 @@ export const paladin: WowClass = {
         {
           id: 'repentance',
           name: 'Repentance',
-          icon: '',
+          icon: 'spell-holy-prayerofhealing',
           maxRank: 1,
           pos: { row: 5, col: 3 },
           description:
@@ -536,7 +537,7 @@ export const paladin: WowClass = {
         {
           id: 'champion-of-the-light',
           name: 'Champion of the Light',
-          icon: '',
+          icon: 'ability-paladin-sheathoflight',
           maxRank: 3,
           pos: { row: 6, col: 2 },
           // DERIVED 2026-09-13 from Mage's Improved Scorch, confirmed in game as
@@ -547,7 +548,7 @@ export const paladin: WowClass = {
         {
           id: 'instrument-of-law',
           name: 'Instrument of Law',
-          icon: '',
+          icon: 'ability-paladin-artofwar',
           maxRank: 2,
           pos: { row: 6, col: 3 },
           description:
@@ -557,7 +558,7 @@ export const paladin: WowClass = {
         {
           id: 'twist-of-light',
           name: 'Twist of Light',
-          icon: '',
+          icon: 'ability-paladin-toweroflight',
           maxRank: 1,
           pos: { row: 7, col: 2 },
           description:
