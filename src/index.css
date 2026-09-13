@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+/* ===========================================================================
+   BACKGROUND — tweak these five numbers to taste. Nothing else needs editing.
+
+   The source image is a bright cloudscape, so it has to be dimmed or the whole
+   site reads as light mode.
+
+   --bg-brightness   0 = black, 1 = the untouched image.
+   --bg-blur         0 = sharp. Higher hides JPEG noise and keeps the art from
+                     competing with the talent grid.
+   --bg-saturate     1 = original colour, 0 = greyscale.
+   --bg-tint-top     How much page-background colour is laid over the image at
+   --bg-tint-bottom  the top and bottom of the viewport. 0% = none, 100% = the
+                     image is fully hidden.
+
+   Turn it off entirely: set --bg-brightness to 0 and --bg-tint-top /
+   --bg-tint-bottom to 100%.
+
+   Readability limit: text sits on `bg-card/92` panels, not on the art itself,
+   so panels are what break first. Past roughly brightness 0.8 with these tint
+   values, the darker class colours (Warlock, Shaman) drop below 4.5:1 on those
+   panels. Raising the tint, or the panel opacity, buys that back.
+=========================================================================== */
+:root {
+  --bg-brightness: 0.45;
+  --bg-blur: 11px;
+  --bg-saturate: 0.88;
+  --bg-tint-top: 42%;
+  --bg-tint-bottom: 54%;
+}
+
+/* ---------------------------------------------------------------------------
+   Design tokens — see docs/DESIGN-BRIEF.md
+   Dark tooling UI. Class identity enters only through --color-class, which is
+   re-bound per class on the calculator root.
+--------------------------------------------------------------------------- */
+@theme {
+  --color-background: #0f172a;
+  --color-surface: #151d30;
+  --color-card: #1b2336;
+  --color-muted: #272f42;
+  --color-border: #334155;
+  --color-border-strong: #475569;
+  --color-foreground: #f8fafc;
+  --color-muted-foreground: #94a3b8;
+  --color-available: #22c55e;
+  --color-maxed: #f0a22e;
+  --color-destructive: #f87171;
+  --color-ring: #94a3b8;
+
+  /* Rebound per class on the calculator root; slate is the neutral fallback. */
+  --color-class: #94a3b8;
+
+  /* Buy Me a Coffee's own brand yellow, kept exact so the button is recognised
+     as theirs. Only ever carries --color-background as its text: 13.3:1, and
+     it is a solid fill, so the background art doesn't enter the measurement. */
+  --color-coffee: #ffdd00;
+
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
+
+  --radius-tile: 6px;
+  --radius-card: 10px;
+
+  /* Motion tokens — durations in ms, see the brief. Do not invent new ones. */
+  --duration-instant: 100ms;
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Background artwork, in two fixed layers behind the page.
+     Body's background-color propagates to the canvas, so it paints beneath
+     both of these and stays the fallback if the image never loads.
+
+     Layer 1: the art itself, blurred and dimmed. The source is a bright
+     cloudscape, so it needs heavy dimming to stop the page reading as light
+     mode. `inset` overscans past the viewport because the blur feathers the
+     edges, which would otherwise show as a pale rim. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: -4rem;
+    z-index: -2;
+    pointer-events: none;
+    background-image: url("/images/background.avif");
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    filter: blur(var(--bg-blur)) brightness(var(--bg-brightness)) saturate(var(--bg-saturate));
+  }
+
+  /* Layer 2: the tint, plus the class wash.
+     The tint is deliberately light enough to let the art read, which means the
+     backdrop is no longer dark enough for text on its own. Everything textual
+     therefore sits on a `bg-card/92` surface — measured against the image's
+     brightest pixels, that keeps secondary text at 5.7:1 and the worst class
+     colour at 4.7:1. See docs/DESIGN-BRIEF.md §6. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60rem 40rem at 50% -10%, color-mix(in oklab, var(--color-class) 9%, transparent), transparent 70%),
+      linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--color-background) var(--bg-tint-top), transparent),
+        color-mix(in oklab, var(--color-background) var(--bg-tint-bottom), transparent)
+      );
+    transition: background var(--duration-slow) var(--ease-standard);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
